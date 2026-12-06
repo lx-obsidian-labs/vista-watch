@@ -229,7 +229,7 @@ fun MediaCard(
                         Text(
                             text = String.format(Locale.US, "%.1f", item.rating),
                             style = MaterialTheme.typography.labelSmall,
-                            color = PrimaryText,
+                            color = ThemeColors.primaryText,
                             fontWeight = FontWeight.Black,
                             fontSize = 11.sp
                         )
@@ -265,7 +265,7 @@ fun MediaCard(
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MutedText,
+                            color = ThemeColors.mutedText,
                             maxLines = 1,
                             fontSize = 11.sp
                         )
