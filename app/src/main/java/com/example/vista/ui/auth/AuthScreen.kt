@@ -218,7 +218,7 @@ fun AuthScreen(
                 enabled = !uiState.isLoading
             ) {
                 Text(
-                    text = "START FREE 3-DAY TRIAL",
+                    text = "CONTINUE AS GUEST",
                     color = Accent,
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
@@ -227,7 +227,7 @@ fun AuthScreen(
             }
 
             Text(
-                text = "A one-time 3-day free trial, no account needed. Sessions are limited to ${com.example.vista.util.GuestSessionManager.GUEST_PLAYBACK_CAP_SECONDS / 60} minutes and include ads.",
+                text = "Explore without creating an account. Your one-time 3-day guest trial includes up to ${com.example.vista.util.GuestSessionManager.GUEST_PLAYBACK_CAP_SECONDS / 60} minutes of playback per app session and includes ads.",
                 color = ThemeColors.mutedText.copy(alpha = 0.7f),
                 style = MaterialTheme.typography.labelSmall,
                 textAlign = TextAlign.Center
