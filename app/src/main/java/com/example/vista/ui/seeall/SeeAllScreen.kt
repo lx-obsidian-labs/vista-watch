@@ -91,10 +91,10 @@ fun SeeAllScreen(
             } else {
                 LazyVerticalGrid(
                     state = lazyListState,
-                    columns = GridCells.Adaptive(104.dp),
-                    contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    columns = GridCells.Adaptive(minSize = 112.dp),
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(18.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     items(uiState.items, key = { it.watchlistKey() }) { item ->
                         MediaCard(
