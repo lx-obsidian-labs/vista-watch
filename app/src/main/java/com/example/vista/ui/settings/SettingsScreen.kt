@@ -209,7 +209,7 @@ private fun MainSettingsPage(viewModel: SettingsViewModel, uiState: SettingsUiSt
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable { viewModel.navigateTo(SettingsPage.ACCOUNT) }
-                .background(Brush.horizontalGradient(listOf(Accent.copy(alpha = 0.15f), RaisedSurface)))
+                .background(Brush.horizontalGradient(listOf(Accent.copy(alpha = 0.15f), ThemeColors.raisedSurface)))
                 .padding(20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1242,7 +1242,7 @@ private fun SettingsSwitchRow(
             Text(
                 title,
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (enabled) PrimaryText else MutedText
+                color = if (enabled) ThemeColors.primaryText else ThemeColors.mutedText
             )
             if (subtitle != null) {
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = ThemeColors.mutedText)
@@ -1337,8 +1337,8 @@ private fun SettingsChipRow(
                     colors = FilterChipDefaults.filterChipColors(
                         containerColor = ThemeColors.cardSurface,
                         selectedContainerColor = Accent,
-                        labelColor = SecondaryText,
-                        selectedLabelColor = PrimaryText
+                        labelColor = ThemeColors.secondaryText,
+                        selectedLabelColor = ThemeColors.primaryText
                     ),
                     shape = RoundedCornerShape(8.dp)
                 )
