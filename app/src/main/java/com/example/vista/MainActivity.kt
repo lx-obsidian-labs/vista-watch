@@ -707,7 +707,7 @@ fun VistaWatchApp(
                     NavigationBar(
                         containerColor = Color.Transparent,
                         contentColor = MutedText,
-                        modifier = Modifier.height(64.dp),
+                        modifier = Modifier.height(72.dp),
                         windowInsets = WindowInsets.navigationBars
                     ) {
                         BottomNavItem.items.forEach { item ->
@@ -735,6 +735,14 @@ fun VistaWatchApp(
                                             )
                                         }
                                     }
+                                },
+                                label = {
+                                    Text(
+                                        text = item.title,
+                                        maxLines = 1,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+                                    )
                                 },
                                 selected = selected,
                                 onClick = {
