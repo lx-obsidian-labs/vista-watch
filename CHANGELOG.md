@@ -16,6 +16,13 @@ VersionCode **20**. AI entertainment and spoken-conversation development.
 
 These are development changes, not evidence of public deployment or completed live microphone/audio testing. See `docs/AI_ENTERTAINMENT_VOICE_DEVELOPMENT.md`.
 
+### Guest access and playback
+- Renamed the guest entry action to **Continue as Guest** and clarified the one-time three-day trial and per-session playback allowance.
+- Made guest-trial initialisation atomic so concurrent entry attempts cannot race to start separate trial timestamps.
+- Saturated guest playback accounting at its cap to prevent integer overflow from restoring a false remaining allowance.
+- Added guest-session policy and authentication-path regression tests.
+- Added a visible guest playback allowance indicator to the native player controls while playback controls are open.
+
 ### Investor-readiness branch
 - Added an Android CI workflow for unit tests, lint and debug assembly, alongside backend tests.
 - Fixed Home and Settings root surfaces to respect the selected theme background.
