@@ -21,8 +21,7 @@ import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import coil.size.Size
-import com.example.vista.ui.theme.MutedText
-import com.example.vista.ui.theme.RaisedSurface
+import com.example.vista.ui.theme.ThemeColors
 
 /** Fallback decode cap used until the layout is measured once (never worse than a plain 1024 cap). */
 private const val FALLBACK_DECODE_SIZE = 1024
@@ -55,7 +54,7 @@ fun CoilImage(
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(cornerRadius))
-            .background(RaisedSurface)
+            .background(ThemeColors.raisedSurface)
             .onSizeChanged {
                 targetSize = Size(it.width, it.height)
             }
@@ -84,7 +83,7 @@ fun CoilImage(
                     Icon(
                         imageVector = Icons.Outlined.BrokenImage,
                         contentDescription = "Failed to load image",
-                        tint = MutedText,
+                        tint = ThemeColors.mutedText,
                         modifier = Modifier.size(24.dp)
                     )
                 }
