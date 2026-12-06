@@ -127,18 +127,21 @@ class PreferencesManager @Inject constructor(
      * Starts the non-renewable trial on first guest use. Returns false when the trial has already
      * been used up (a previous guest ran past [GUEST_TRIAL_DAYS]) so the caller can block access.
      */
-    suspend fun startOrCheckGuestTrial(): Boolean =
+    suspend fun startOrCheckGuestTrial(): Boolean {
+        var trialActive = false
         context.dataStore.edit { prefs ->
             // Read and initialise in one DataStore transaction so two concurrent entry attempts
             // cannot both observe an unused trial and race to create separate start times.
             val startedAt = prefs[Keys.GUEST_TRIAL_STARTED_AT] ?: 0L
             if (startedAt == 0L) {
                 prefs[Keys.GUEST_TRIAL_STARTED_AT] = System.currentTimeMillis()
-                true
+                trialActive = true
             } else {
-                !guestTrialExpired(startedAt)
+                trialActive = !guestTrialExpired(startedAt)
             }
         }
+        return trialActive
+    }
 
     fun guestTrialExpired(startedAt: Long): Boolean {
         val trialMs = GUEST_TRIAL_DAYS * 24 * 60 * 60 * 1000L
