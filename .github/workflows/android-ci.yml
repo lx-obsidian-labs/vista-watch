@@ -75,13 +75,13 @@ jobs:
           JSON
 
       - name: Run Android unit tests
-        run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
+        run: bash ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
 
       - name: Run Android lint
-        run: ./gradlew --no-daemon :app:lintDebug
+        run: bash ./gradlew --no-daemon :app:lintDebug
 
       - name: Assemble debug APK
-        run: ./gradlew --no-daemon :app:assembleDebug
+        run: bash ./gradlew --no-daemon :app:assembleDebug
 
       - name: Upload debug APK and test reports
         if: always()
