@@ -121,7 +121,7 @@ fun SettingsScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                         contentDescription = "Back",
-                        tint = PrimaryText
+                        tint = ThemeColors.primaryText
                     )
                 }
             }
@@ -129,14 +129,14 @@ fun SettingsScreen(
                 Text(
                     text = pageTitle,
                     style = MaterialTheme.typography.headlineSmall,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Black,
                     letterSpacing = (-0.5).sp
                 )
                 Text(
                     text = uiState.viewer?.alias?.let { "Signed in as $it" } ?: "Guest session",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MutedText
+                    color = ThemeColors.mutedText
                 )
             }
         }
@@ -193,7 +193,7 @@ private fun MainSettingsPage(viewModel: SettingsViewModel, uiState: SettingsUiSt
                 query = ""; viewModel.navigateTo(item.page)
             } }
         }
-        if (found.isEmpty()) Text("No settings match. Try ‘offline’, ‘voice’ or ‘quality’.", color = SecondaryText, modifier = Modifier.padding(24.dp))
+        if (found.isEmpty()) Text("No settings match. Try ‘offline’, ‘voice’ or ‘quality’.", color = ThemeColors.secondaryText, modifier = Modifier.padding(24.dp))
         return
     }
     // Profile banner
@@ -201,7 +201,7 @@ private fun MainSettingsPage(viewModel: SettingsViewModel, uiState: SettingsUiSt
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        color = RaisedSurface,
+        color = ThemeColors.raisedSurface,
         shape = RoundedCornerShape(20.dp),
         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f))
     ) {
@@ -227,7 +227,7 @@ private fun MainSettingsPage(viewModel: SettingsViewModel, uiState: SettingsUiSt
                 Text(
                     text = uiState.viewer?.alias?.ifBlank { null } ?: "Guest User",
                     style = MaterialTheme.typography.titleMedium,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Black
                 )
                 Spacer(modifier = Modifier.height(2.dp))
@@ -244,7 +244,7 @@ private fun MainSettingsPage(viewModel: SettingsViewModel, uiState: SettingsUiSt
                     )
                 }
             }
-            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = MutedText)
+            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = ThemeColors.mutedText)
         }
     }
 
@@ -403,7 +403,7 @@ private fun FamilySettingsPage(viewModel: SettingsViewModel, uiState: SettingsUi
         if (uiState.hasParentalPin) SettingsActionRow("Remove PIN") { viewModel.requestParentalPin("") }
     }
     Text("Age limits filter catalog metadata, AI suggestions and Kids mode. Playback providers are third-party and can change; supervise younger viewers.",
-        color = SecondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(24.dp))
+        color = ThemeColors.secondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(24.dp))
 
     val pinTitle = when (uiState.familyPinAction) {
         FamilyPinAction.DISABLE_KIDS -> "Leave Kids mode?"
@@ -418,7 +418,7 @@ private fun FamilySettingsPage(viewModel: SettingsViewModel, uiState: SettingsUi
             title = { Text(pinTitle) },
             text = {
                 Column {
-                    Text("Enter your parental PIN to confirm this change.", color = SecondaryText)
+                    Text("Enter your parental PIN to confirm this change.", color = ThemeColors.secondaryText)
                     Spacer(Modifier.height(12.dp))
                     OutlinedTextField(
                         value = uiState.familyPinInput,
@@ -434,7 +434,7 @@ private fun FamilySettingsPage(viewModel: SettingsViewModel, uiState: SettingsUi
             },
             confirmButton = { TextButton(onClick = viewModel::confirmFamilyPin) { Text("Confirm", color = Accent) } },
             dismissButton = { TextButton(onClick = viewModel::cancelFamilyPin) { Text("Cancel") } },
-            containerColor = RaisedSurface
+            containerColor = ThemeColors.raisedSurface
         )
     }
 }
@@ -464,7 +464,7 @@ private fun DownloadSettingsPage(viewModel: SettingsViewModel, uiState: Settings
         SettingsTextRow("Simultaneous downloads", "1")
     }
     Text("Quality is selected from the source's actual compatible tracks. Sizes can be unknown for adaptive streams. Downloads and their index are separate from temporary cache; use Manage downloads to remove them.",
-        color = SecondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(24.dp))
+        color = ThemeColors.secondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(24.dp))
 }
 
 @Composable
@@ -505,7 +505,7 @@ private fun AdvancedAiPage(viewModel: SettingsViewModel, uiState: SettingsUiStat
         }
     }
     Text("Actions use catalog-backed titles, not arbitrary commands. Save/remove actions need confirmation; downloads open source and quality review. Spoiler and read-aloud controls are available in chat. Device voices vary by installed engine.",
-        color = SecondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(24.dp))
+        color = ThemeColors.secondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(24.dp))
     if (reset) AlertDialog(onDismissRequest = { reset = false }, title = { Text("Reset your taste?") },
         text = { Text("Clear selected genres, recommendation feedback and inferred-taste history cutoff. Your watch list, downloads and viewing history are kept.") },
         confirmButton = { TextButton(onClick = { viewModel.resetPersonalization(); reset = false }) { Text("Reset taste") } },
@@ -524,7 +524,7 @@ private fun AccountSettingsPage(
     Row(Modifier.fillMaxWidth().padding(20.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         com.example.vista.artwork.CurrentUserAvatar(size = 60.dp)
-        OutlinedButton(onClick = { showAvatarPicker = true }) { Text("Edit Avatar", color = PrimaryText) }
+        OutlinedButton(onClick = { showAvatarPicker = true }) { Text("Edit Avatar", color = ThemeColors.primaryText) }
     }
     if (showAvatarPicker) com.example.vista.artwork.VistaAvatarPicker(onDismiss = { showAvatarPicker = false })
 
@@ -571,10 +571,10 @@ private fun AccountSettingsPage(
             },
             dismissButton = {
                 TextButton(onClick = { showSignOutDialog = false }) {
-                    Text("Cancel", color = PrimaryText)
+                    Text("Cancel", color = ThemeColors.primaryText)
                 }
             },
-            containerColor = RaisedSurface
+            containerColor = ThemeColors.raisedSurface
         )
     }
 }
@@ -648,7 +648,7 @@ private val SubtitleColors = listOf(
 @Composable
 private fun AudioSubtitlesPage(viewModel: SettingsViewModel, uiState: SettingsUiState) {
     Text("These preferences apply to compatible native streams. Embedded providers control their own audio and subtitles; a missing language cannot be created by changing a preference.",
-        color = SecondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(16.dp))
+        color = ThemeColors.secondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(16.dp))
     SettingsHeader("AUDIO")
     SettingsGroup {
         SettingsSelectRow(
@@ -701,7 +701,7 @@ private fun SubtitleSizeRow(size: Float, onSizeChange: (Float) -> Unit) {
                 "Subtitle size",
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyLarge,
-                color = PrimaryText
+                color = ThemeColors.primaryText
             )
             Text(
                 "${size.toInt().coerceAtLeast(12)} pt",
@@ -732,7 +732,7 @@ private fun SubtitleColorRow(selected: String, onSelect: (String) -> Unit) {
             .selectableGroup()
             .padding(16.dp)
     ) {
-        Text("Subtitle color", style = MaterialTheme.typography.bodyLarge, color = PrimaryText)
+        Text("Subtitle color", style = MaterialTheme.typography.bodyLarge, color = ThemeColors.primaryText)
         Spacer(modifier = Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             SubtitleColors.forEach { name ->
@@ -890,7 +890,7 @@ private fun NotificationsPage(viewModel: SettingsViewModel, uiState: SettingsUiS
     Text(
         "Essential release/security messages use a separate Android channel. Android permission and channel settings still control delivery. Automatic episode and premiere reminder scheduling is not available yet.",
         style = MaterialTheme.typography.labelSmall,
-        color = MutedText,
+        color = ThemeColors.mutedText,
         modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
     )
 }
@@ -956,7 +956,7 @@ private fun DataStoragePage(viewModel: SettingsViewModel, uiState: SettingsUiSta
     Text(
         "Cache holds temporary video player segments, posters and artwork. Clearing or repairing it removes stale data without affecting your active playback or saved watchlist.",
         style = MaterialTheme.typography.labelSmall,
-        color = MutedText,
+        color = ThemeColors.mutedText,
         modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
     )
 }
@@ -1034,10 +1034,10 @@ private fun PrivacyHistoryPage(viewModel: SettingsViewModel, uiState: SettingsUi
             },
             dismissButton = {
                 TextButton(onClick = { showClearHistoryDialog = false }) {
-                    Text("Cancel", color = PrimaryText)
+                    Text("Cancel", color = ThemeColors.primaryText)
                 }
             },
-            containerColor = RaisedSurface
+            containerColor = ThemeColors.raisedSurface
         )
     }
 
@@ -1056,10 +1056,10 @@ private fun PrivacyHistoryPage(viewModel: SettingsViewModel, uiState: SettingsUi
             },
             dismissButton = {
                 TextButton(onClick = { showClearSearchDialog = false }) {
-                    Text("Cancel", color = PrimaryText)
+                    Text("Cancel", color = ThemeColors.primaryText)
                 }
             },
-            containerColor = RaisedSurface
+            containerColor = ThemeColors.raisedSurface
         )
     }
 }
@@ -1108,7 +1108,7 @@ private fun AboutPage(
             Icon(
                 Icons.Outlined.Tv,
                 contentDescription = null,
-                tint = PrimaryText,
+                tint = ThemeColors.primaryText,
                 modifier = Modifier.size(36.dp)
             )
         }
@@ -1116,7 +1116,7 @@ private fun AboutPage(
         Text(
             text = "Vista Watch",
             style = MaterialTheme.typography.headlineSmall,
-            color = PrimaryText,
+            color = ThemeColors.primaryText,
             fontWeight = FontWeight.Black
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -1175,7 +1175,7 @@ private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
-        color = RaisedSurface,
+        color = ThemeColors.raisedSurface,
         shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.04f))
     ) {
@@ -1215,12 +1215,12 @@ private fun SettingsNavRow(
             Spacer(modifier = Modifier.width(16.dp))
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, color = PrimaryText, fontWeight = FontWeight.SemiBold)
+            Text(title, style = MaterialTheme.typography.bodyLarge, color = ThemeColors.primaryText, fontWeight = FontWeight.SemiBold)
             if (subtitle != null) {
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MutedText)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = ThemeColors.mutedText)
             }
         }
-        Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = MutedText)
+        Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = ThemeColors.mutedText)
     }
 }
 
@@ -1245,7 +1245,7 @@ private fun SettingsSwitchRow(
                 color = if (enabled) PrimaryText else MutedText
             )
             if (subtitle != null) {
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MutedText)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = ThemeColors.mutedText)
             }
         }
         Switch(
@@ -1276,7 +1276,7 @@ private fun SettingsSelectRow(
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = PrimaryText)
+        Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = ThemeColors.primaryText)
         Text(value, style = MaterialTheme.typography.bodyMedium, color = Accent, fontWeight = FontWeight.Bold)
     }
 
@@ -1304,7 +1304,7 @@ private fun SettingsSelectRow(
                 }
             },
             confirmButton = {},
-            containerColor = RaisedSurface
+            containerColor = ThemeColors.raisedSurface
         )
     }
 }
@@ -1322,9 +1322,9 @@ private fun SettingsChipRow(
             .fillMaxWidth()
             .padding(16.dp)
     ) {
-        Text(title, style = MaterialTheme.typography.bodyLarge, color = PrimaryText)
+        Text(title, style = MaterialTheme.typography.bodyLarge, color = ThemeColors.primaryText)
         if (subtitle != null) {
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MutedText)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = ThemeColors.mutedText)
         }
         Spacer(modifier = Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1335,7 +1335,7 @@ private fun SettingsChipRow(
                     onClick = { onSelect(option) },
                     label = { Text(option, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
                     colors = FilterChipDefaults.filterChipColors(
-                        containerColor = CardSurface,
+                        containerColor = ThemeColors.cardSurface,
                         selectedContainerColor = Accent,
                         labelColor = SecondaryText,
                         selectedLabelColor = PrimaryText
@@ -1360,7 +1360,7 @@ private fun SettingsRadioRow(
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = PrimaryText)
+        Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = ThemeColors.primaryText)
         RadioButton(selected = selected, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = Accent))
     }
 }
@@ -1373,8 +1373,8 @@ private fun SettingsTextRow(title: String, value: String) {
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = PrimaryText)
-        Text(value, style = MaterialTheme.typography.bodyMedium, color = MutedText)
+        Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = ThemeColors.primaryText)
+        Text(value, style = MaterialTheme.typography.bodyMedium, color = ThemeColors.mutedText)
     }
 }
 
