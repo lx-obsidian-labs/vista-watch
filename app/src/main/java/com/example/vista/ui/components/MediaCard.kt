@@ -248,7 +248,7 @@ fun MediaCard(
                     Text(
                         text = item.title,
                         style = MaterialTheme.typography.labelLarge,
-                        color = PrimaryText,
+                        color = ThemeColors.primaryText,
                         fontWeight = FontWeight.Bold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -297,7 +297,7 @@ fun MediaCard(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MutedText,
+                    color = ThemeColors.mutedText,
                     maxLines = 1
                 )
             }
