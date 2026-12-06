@@ -75,7 +75,7 @@ fun TvHomeScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Background),
+                    .background(com.example.vista.ui.theme.ThemeColors.background),
                 contentAlignment = Alignment.Center
             ) {
                 androidx.compose.material3.CircularProgressIndicator(color = com.example.vista.ui.theme.Accent)
@@ -85,7 +85,7 @@ fun TvHomeScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Background),
+                    .background(com.example.vista.ui.theme.ThemeColors.background),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -137,7 +137,7 @@ fun TvHomeScreen(
                 state = listState,
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Background),
+                    .background(com.example.vista.ui.theme.ThemeColors.background),
                 contentPadding = PaddingValues(top = 28.dp, bottom = 64.dp)
             ) {
                 // Header: brand + search entry. Search is a destination on TV (voice-first),
