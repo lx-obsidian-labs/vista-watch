@@ -47,7 +47,7 @@ fun CastDetailsScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Background),
+                    .background(ThemeColors.background),
                 contentAlignment = Alignment.Center
             ) {
                 CircularProgressIndicator(color = Accent)
@@ -57,7 +57,7 @@ fun CastDetailsScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Background),
+                    .background(ThemeColors.background),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -109,7 +109,7 @@ private fun CastDetailsContent(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         // Hero section with profile image
         item {
