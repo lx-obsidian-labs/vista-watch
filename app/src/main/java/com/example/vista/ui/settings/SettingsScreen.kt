@@ -1379,7 +1379,7 @@ private fun SettingsTextRow(title: String, value: String) {
 }
 
 @Composable
-private fun SettingsActionRow(title: String, color: Color = PrimaryText, onClick: () -> Unit) {
+private fun SettingsActionRow(title: String, color: Color? = null, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1387,6 +1387,6 @@ private fun SettingsActionRow(title: String, color: Color = PrimaryText, onClick
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(title, style = MaterialTheme.typography.bodyLarge, color = color)
+        Text(title, style = MaterialTheme.typography.bodyLarge, color = color ?: ThemeColors.primaryText)
     }
 }
