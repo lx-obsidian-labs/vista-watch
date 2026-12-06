@@ -42,7 +42,9 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Configure non-production Firebase build metadata
         run: |
@@ -109,5 +111,5 @@ jobs:
       - name: Run backend tests
         working-directory: backend
         run: |
-          npm ci
+          npm install --ignore-scripts --no-audit --no-fund
           npm test
