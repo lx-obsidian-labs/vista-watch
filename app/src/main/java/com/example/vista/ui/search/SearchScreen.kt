@@ -62,7 +62,7 @@ fun SearchScreen(
         // Search bar - Elevated
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            color = CardSurface.copy(alpha = 0.5f),
+            color = ThemeColors.cardSurface.copy(alpha = 0.82f),
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.05f))
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -70,10 +70,10 @@ fun SearchScreen(
                     value = uiState.query,
                     onValueChange = { viewModel.onQueryChange(it) },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Movies, series, actors...", color = MutedText) },
+                    placeholder = { Text("Movies, series, actors...", color = ThemeColors.mutedText) },
                     leadingIcon = {
                         IconButton(onClick = { navController.popBackStack() }) {
-                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = PrimaryText)
+                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = ThemeColors.primaryText)
                         }
                     },
                     trailingIcon = {
@@ -88,11 +88,11 @@ fun SearchScreen(
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Accent,
                         unfocusedBorderColor = Color.Transparent,
-                        focusedContainerColor = RaisedSurface,
-                        unfocusedContainerColor = RaisedSurface,
+                        focusedContainerColor = ThemeColors.raisedSurface,
+                        unfocusedContainerColor = ThemeColors.raisedSurface,
                         cursorColor = Accent,
-                        focusedTextColor = PrimaryText,
-                        unfocusedTextColor = PrimaryText
+                        focusedTextColor = ThemeColors.primaryText,
+                        unfocusedTextColor = ThemeColors.primaryText
                     ),
                     shape = RoundedCornerShape(16.dp),
                     singleLine = true
@@ -158,7 +158,7 @@ fun SearchScreen(
                     } else {
                         LazyVerticalGrid(
                             state = lazyGridState,
-                            columns = GridCells.Fixed(3),
+                            columns = GridCells.Adaptive(minSize = 108.dp),
                             verticalArrangement = Arrangement.spacedBy(16.dp),
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                             contentPadding = PaddingValues(bottom = 64.dp)
@@ -256,7 +256,7 @@ fun SearchScreen(
                                 onClick = { viewModel.search(uiState.query) },
                                 colors = ButtonDefaults.buttonColors(containerColor = Accent)
                             ) {
-                                Text("Retry", color = PrimaryText)
+                                Text("Retry", color = ThemeColors.primaryText)
                             }
                         }
                     }
