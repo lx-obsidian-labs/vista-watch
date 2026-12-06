@@ -335,7 +335,7 @@ private fun PasswordResetDialog(
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Accent,
-                        unfocusedBorderColor = MutedText.copy(alpha = 0.3f),
+                        unfocusedBorderColor = ThemeColors.mutedText.copy(alpha = 0.3f),
                         focusedTextColor = ThemeColors.primaryText,
                         unfocusedTextColor = ThemeColors.primaryText
                     ),
