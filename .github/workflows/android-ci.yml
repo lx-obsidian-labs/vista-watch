@@ -46,6 +46,9 @@ jobs:
         with:
           packages: platform-tools
 
+      - name: Enable AndroidX for CI
+        run: echo 'android.useAndroidX=true' >> gradle.properties
+
       - name: Configure non-production Firebase build metadata
         run: |
           cat > app/google-services.json <<'JSON'
