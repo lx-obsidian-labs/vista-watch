@@ -53,7 +53,7 @@ fun OnboardingScreen(
 
     // Divided pager with animated hero + feature slides.
     if (uiState.isLoading) {
-        Box(Modifier.fillMaxSize().background(Background), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Accent) }
+        Box(Modifier.fillMaxSize().background(ThemeColors.background), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Accent) }
     } else if (!isWelcomeBack || forceTour) {
         WelcomeSequence(navController, viewModel, uiState)
     } else {
@@ -77,7 +77,7 @@ private fun WelcomeSequence(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
             .imePadding()
     ) {
         val artwork = if (step == 1) com.example.vista.artwork.VistaArtwork.ONBOARDING_ALT else com.example.vista.artwork.VistaArtwork.ONBOARDING
@@ -515,7 +515,7 @@ private fun WelcomeBackScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         Box(
             modifier = Modifier
