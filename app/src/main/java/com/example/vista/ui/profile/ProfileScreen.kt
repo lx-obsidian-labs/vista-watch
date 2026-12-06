@@ -184,16 +184,16 @@ fun ProfileScreen(
 
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-                color = CardSurface,
+                color = ThemeColors.cardSurface,
                 shape = RoundedCornerShape(20.dp),
                 border = BorderStroke(1.dp, Accent.copy(alpha = 0.2f))
             ) {
                 Column(Modifier.padding(20.dp)) {
                     Text("FAMILY & AGE", color = Accent, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(8.dp))
-                    Text("Vista Kids is ready", color = PrimaryText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text("Vista Kids is ready", color = ThemeColors.primaryText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(6.dp))
-                    Text("${uiState.settings.ageBand.displayName} profile · ${uiState.settings.ageBand.description}. Restricted titles are hidden from suggestions and the assistant.", color = SecondaryText, style = MaterialTheme.typography.bodyMedium)
+                    Text("${uiState.settings.ageBand.displayName} profile · ${uiState.settings.ageBand.description}. Restricted titles are hidden from suggestions and the assistant.", color = ThemeColors.secondaryText, style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { navController.navigate(Screen.Kids.route) }) { Text("Open Kids mode") }
@@ -253,10 +253,10 @@ fun ProfileScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showSignOutDialog = false }) {
-                    Text("Cancel", color = PrimaryText)
+                    Text("Cancel", color = ThemeColors.primaryText)
                 }
             },
-            containerColor = RaisedSurface
+            containerColor = ThemeColors.raisedSurface
         )
     }
 }
@@ -275,18 +275,18 @@ private fun EditProfileDialog(
         title = { Text("Edit Profile") },
         text = {
             Column {
-                Text("Display Name", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                Text("Display Name", color = ThemeColors.mutedText, style = MaterialTheme.typography.bodySmall)
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(
                     value = alias,
                     onValueChange = { alias = it },
-                    placeholder = { Text("Enter your name", color = MutedText) },
+                    placeholder = { Text("Enter your name", color = ThemeColors.mutedText) },
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Accent,
                         unfocusedBorderColor = MutedText.copy(alpha = 0.3f),
-                        focusedTextColor = PrimaryText,
-                        unfocusedTextColor = PrimaryText
+                        focusedTextColor = ThemeColors.primaryText,
+                        unfocusedTextColor = ThemeColors.primaryText
                     ),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -302,10 +302,10 @@ private fun EditProfileDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = PrimaryText)
+                Text("Cancel", color = ThemeColors.primaryText)
             }
         },
-        containerColor = RaisedSurface
+        containerColor = ThemeColors.raisedSurface
     )
 }
 
@@ -324,20 +324,20 @@ private fun PasswordResetDialog(
             Column {
                 Text(
                     "Enter your email address and we'll send you a link to reset your password.",
-                    color = MutedText,
+                    color = ThemeColors.mutedText,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 OutlinedTextField(
                     value = resetEmail,
                     onValueChange = { resetEmail = it },
-                    placeholder = { Text("Email address", color = MutedText) },
+                    placeholder = { Text("Email address", color = ThemeColors.mutedText) },
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Accent,
                         unfocusedBorderColor = MutedText.copy(alpha = 0.3f),
-                        focusedTextColor = PrimaryText,
-                        unfocusedTextColor = PrimaryText
+                        focusedTextColor = ThemeColors.primaryText,
+                        unfocusedTextColor = ThemeColors.primaryText
                     ),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -353,10 +353,10 @@ private fun PasswordResetDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = PrimaryText)
+                Text("Cancel", color = ThemeColors.primaryText)
             }
         },
-        containerColor = RaisedSurface
+        containerColor = ThemeColors.raisedSurface
     )
 }
 
@@ -384,7 +384,7 @@ private fun ProfileHeader(viewer: com.example.vista.domain.model.Viewer?, onEdit
 
         Text(
             text = viewer?.alias ?: "Guest User",
-            color = PrimaryText,
+            color = ThemeColors.primaryText,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Black,
             letterSpacing = (-0.5).sp
@@ -392,7 +392,7 @@ private fun ProfileHeader(viewer: com.example.vista.domain.model.Viewer?, onEdit
 
         Text(
             text = viewer?.email ?: "Sign in to sync your library",
-            color = MutedText,
+            color = ThemeColors.mutedText,
             style = MaterialTheme.typography.bodyMedium
         )
     }
@@ -419,13 +419,13 @@ private fun StatItem(label: String, value: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = value,
-            color = PrimaryText,
+            color = ThemeColors.primaryText,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Black
         )
         Text(
             text = label,
-            color = MutedText,
+            color = ThemeColors.mutedText,
             style = MaterialTheme.typography.labelMedium
         )
     }
@@ -462,7 +462,7 @@ private fun SubscriptionCard() {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "Your access",
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -470,7 +470,7 @@ private fun SubscriptionCard() {
                     // States what is actually true today. "Free access to all content" implied a
                     // plan that could be upgraded, and there is no plan and nothing to upgrade to.
                     text = "Free - no subscription",
-                    color = MutedText,
+                    color = ThemeColors.mutedText,
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -478,7 +478,7 @@ private fun SubscriptionCard() {
             Icon(
                 imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,
-                tint = MutedText,
+                tint = ThemeColors.mutedText,
                 modifier = Modifier.size(24.dp)
             )
         }
@@ -487,7 +487,7 @@ private fun SubscriptionCard() {
     if (showAccessDialog) {
         AlertDialog(
             onDismissRequest = { showAccessDialog = false },
-            title = { Text("Your access is free", color = PrimaryText) },
+            title = { Text("Your access is free", color = ThemeColors.primaryText) },
             text = {
                 Column {
                     AccessLine("Every movie and series in the catalogue")
@@ -496,7 +496,7 @@ private fun SubscriptionCard() {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "If Vista ever introduces a paid plan, you will be told before anything changes.",
-                        color = MutedText,
+                        color = ThemeColors.mutedText,
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
@@ -506,7 +506,7 @@ private fun SubscriptionCard() {
                     Text("Got it", color = Accent)
                 }
             },
-            containerColor = RaisedSurface
+            containerColor = ThemeColors.raisedSurface
         )
     }
 }
@@ -526,7 +526,7 @@ private fun AccessLine(text: String) {
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = text,
-            color = PrimaryText,
+            color = ThemeColors.primaryText,
             style = MaterialTheme.typography.bodyMedium
         )
     }
@@ -543,7 +543,7 @@ private fun ProfileSection(title: String, content: @Composable ColumnScope.() ->
             modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
         )
         Surface(
-            color = RaisedSurface,
+            color = ThemeColors.raisedSurface,
             shape = RoundedCornerShape(20.dp)
         ) {
             Column(content = content)
@@ -596,14 +596,14 @@ private fun ProfileMenuItem(
                 Text(
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MutedText
+                    color = ThemeColors.mutedText
                 )
             }
         }
         Icon(
             imageVector = Icons.Outlined.ChevronRight,
             contentDescription = null,
-            tint = MutedText.copy(alpha = 0.5f),
+            tint = ThemeColors.mutedText.copy(alpha = 0.5f),
             modifier = Modifier.size(20.dp)
         )
     }
