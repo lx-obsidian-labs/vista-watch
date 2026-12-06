@@ -21,7 +21,7 @@ These are development changes, not evidence of public deployment or completed li
 - Made guest-trial initialisation atomic so concurrent entry attempts cannot race to start separate trial timestamps.
 - Saturated guest playback accounting at its cap to prevent integer overflow from restoring a false remaining allowance.
 - Added guest-session policy and authentication-path regression tests.
-- Added a visible guest playback allowance indicator to the native player controls while playback controls are open.
+- Added a visible guest playback allowance indicator to the phone player controls while the controls overlay is open.
 
 ### Investor-readiness branch
 - Added an Android CI workflow for unit tests, lint and debug assembly, alongside backend tests.
