@@ -64,7 +64,7 @@ fun DetailsScreen(
             DetailsLoadingSkeleton()
         }
         uiState.error != null -> {
-            Box(modifier = Modifier.fillMaxSize().background(Background), contentAlignment = Alignment.Center) {
+            Box(modifier = Modifier.fillMaxSize().background(ThemeColors.background), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(32.dp)) {
                     Icon(
                         imageVector = Icons.Outlined.ErrorOutline,
@@ -232,7 +232,7 @@ private fun DetailsLoadingSkeleton() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         Box(
             modifier = Modifier
@@ -289,7 +289,7 @@ private fun MovieDetailsContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
             .verticalScroll(rememberScrollState())
     ) {
         // Hero Backdrop Section - Refined
@@ -743,7 +743,7 @@ private fun SeriesDetailsContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
             .verticalScroll(rememberScrollState())
     ) {
         // Hero Backdrop Section
