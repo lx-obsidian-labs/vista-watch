@@ -58,7 +58,7 @@ fun DiscoverScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         // Subtle ambient glow at the top
         Box(
