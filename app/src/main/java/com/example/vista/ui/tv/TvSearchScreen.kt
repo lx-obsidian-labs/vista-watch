@@ -133,9 +133,9 @@ fun TvSearchScreen(
                 focusedBorderColor = com.example.vista.ui.theme.Accent,
                 unfocusedBorderColor = Color.White.copy(alpha = 0.12f),
                 focusedContainerColor = ThemeColors.raisedSurface,
-                unfocusedContainerColor = RaisedSurface,
-                focusedTextColor = PrimaryText,
-                unfocusedTextColor = PrimaryText
+                unfocusedContainerColor = ThemeColors.raisedSurface,
+                focusedTextColor = ThemeColors.primaryText,
+                unfocusedTextColor = ThemeColors.primaryText
             )
         )
 
@@ -146,7 +146,7 @@ fun TvSearchScreen(
                 Text(
                     text = "Recent",
                     style = MaterialTheme.typography.titleMedium,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.height(12.dp))
@@ -167,7 +167,7 @@ fun TvSearchScreen(
                         ) {
                             Text(
                                 text = term,
-                                color = PrimaryText,
+                                color = ThemeColors.primaryText,
                                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
                             )
                         }
@@ -180,7 +180,7 @@ fun TvSearchScreen(
                 Text(
                     text = "Trending Now",
                     style = MaterialTheme.typography.titleMedium,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.height(12.dp))
@@ -201,7 +201,7 @@ fun TvSearchScreen(
                         ) {
                             Text(
                                 text = term,
-                                color = PrimaryText,
+                                color = ThemeColors.primaryText,
                                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
                             )
                         }
@@ -228,7 +228,7 @@ fun TvSearchScreen(
                 uiState.error != null -> {
                     Text(
                         text = "Search failed. Check your connection and try again.",
-                        color = MutedText,
+                        color = ThemeColors.mutedText,
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }
@@ -237,13 +237,13 @@ fun TvSearchScreen(
                         Spacer(Modifier.height(48.dp))
                         Text(
                             text = "No results",
-                            color = PrimaryText,
+                            color = ThemeColors.primaryText,
                             style = MaterialTheme.typography.headlineSmall
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
                             text = "Try a different title or a voice search.",
-                            color = MutedText,
+                            color = ThemeColors.mutedText,
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
