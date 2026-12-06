@@ -40,7 +40,7 @@ fun StatsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         Box(
             modifier = Modifier
