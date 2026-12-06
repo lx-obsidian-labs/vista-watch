@@ -766,6 +766,27 @@ fun PlayerScreen(
                             )
                         }
                 ) {
+                    // Keep guest limits visible before the hard stop, so viewers are not surprised
+                    // when the session allowance runs out. Hidden for members and while the value
+                    // is still being initialised.
+                    if (uiState.isGuest && uiState.guestMinutesRemaining > 0) {
+                        Surface(
+                            modifier = Modifier
+                                .align(Alignment.TopCenter)
+                                .padding(top = 24.dp),
+                            color = Color.Black.copy(alpha = 0.78f),
+                            shape = RoundedCornerShape(50)
+                        ) {
+                            Text(
+                                text = "GUEST VIEWING · ${uiState.guestMinutesRemaining} MIN LEFT",
+                                color = Color.White,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp)
+                            )
+                        }
+                    }
+
                     // Center Controls
                     Row(
                         modifier = Modifier.align(Alignment.Center),
