@@ -77,7 +77,7 @@ fun CoilImage(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(RaisedSurface),
+                        .background(ThemeColors.raisedSurface),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
