@@ -73,7 +73,7 @@ fun AuthScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Background),
+                .background(ThemeColors.background),
             contentAlignment = Alignment.Center
         ) {
             CircularProgressIndicator(color = Accent)
@@ -84,7 +84,7 @@ fun AuthScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .imePadding()
             .verticalScroll(rememberScrollState()),
