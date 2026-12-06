@@ -63,11 +63,11 @@ fun SeeAllScreen(
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = Background
+                    containerColor = ThemeColors.background
                 )
             )
         },
-        containerColor = Background
+        containerColor = ThemeColors.background
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {
             if (uiState.isLoading && uiState.items.isEmpty()) {
