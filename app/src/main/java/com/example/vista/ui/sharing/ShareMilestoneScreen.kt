@@ -87,7 +87,7 @@ fun ShareMilestoneScreen(
 
             Text(
                 text = "Message ready - edit it if you like",
-                color = MutedText,
+                color = ThemeColors.mutedText,
                 style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -101,7 +101,7 @@ fun ShareMilestoneScreen(
                 maxLines = 8,
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Accent,
-                    unfocusedBorderColor = CardSurface,
+                    unfocusedBorderColor = ThemeColors.cardSurface,
                     focusedTextColor = PrimaryText,
                     unfocusedTextColor = PrimaryText,
                     cursorColor = Accent
@@ -183,7 +183,7 @@ private fun MilestoneCard(
     Surface(
         modifier = modifier
             .shadow(18.dp, RoundedCornerShape(24.dp), ambientColor = Accent.copy(alpha = 0.5f * glow)),
-        color = CardSurface,
+        color = ThemeColors.cardSurface,
         shape = RoundedCornerShape(24.dp)
     ) {
         Column(
@@ -202,7 +202,7 @@ private fun MilestoneCard(
             Spacer(modifier = Modifier.height(12.dp))
             Text(
                 text = milestone?.headline ?: "Nice work",
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Black
             )

@@ -96,9 +96,9 @@ fun AuthScreen(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Background,
+                        0f to ThemeColors.background,
                         0.5f to AmbientRed.copy(alpha = 0.1f),
-                        1f to Background
+                        1f to ThemeColors.background
                     )
                 )
         )
@@ -140,7 +140,7 @@ fun AuthScreen(
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 4.sp
                 ),
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 textAlign = TextAlign.Center
             )
 
@@ -158,7 +158,7 @@ fun AuthScreen(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                color = CardSurface.copy(alpha = 0.6f),
+                color = ThemeColors.cardSurface.copy(alpha = 0.88f),
                 shape = RoundedCornerShape(24.dp),
                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.05f))
             ) {
@@ -170,7 +170,7 @@ fun AuthScreen(
                     }, color = PrimaryText, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(8.dp))
                     Text(if (uiState.authMode == AuthMode.SignUp) "Join Vista Watch and make your profile your own."
-                        else "Your stories, ready when you are.", color = SecondaryText, style = MaterialTheme.typography.bodySmall)
+                        else "Your stories, ready when you are.", color = ThemeColors.secondaryText, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(24.dp))
                     when (uiState.authMode) {
                         is AuthMode.SignIn -> SignInForm(
@@ -228,7 +228,7 @@ fun AuthScreen(
 
             Text(
                 text = "A one-time 3-day free trial, no account needed. Sessions are limited to ${com.example.vista.util.GuestSessionManager.GUEST_PLAYBACK_CAP_SECONDS / 60} minutes and include ads.",
-                color = MutedText.copy(alpha = 0.7f),
+                color = ThemeColors.mutedText.copy(alpha = 0.7f),
                 style = MaterialTheme.typography.labelSmall,
                 textAlign = TextAlign.Center
             )
