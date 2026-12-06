@@ -91,7 +91,7 @@ fun TvSearchScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(com.example.vista.ui.theme.ThemeColors.background)
             .padding(horizontal = 64.dp, vertical = 40.dp)
     ) {
         // Header: back, title, voice
