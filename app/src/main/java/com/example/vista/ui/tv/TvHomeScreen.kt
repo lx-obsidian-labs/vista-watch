@@ -196,7 +196,12 @@ fun TvHomeScreen(
                         ) {
                             Box(Modifier.fillMaxSize()) {
                             com.example.vista.ui.components.CoilImage(
-                                url = movie.backdropUrl ?: movie.posterUrl,
+                                url = when (movie) {
+                                    is MediaItem.MovieItem -> movie.backdropUrl ?: movie.posterUrl
+                                    is MediaItem.SeriesItem -> movie.backdropUrl ?: movie.posterUrl
+                                    is MediaItem.ContinueWatchingItem -> movie.backdropUrl ?: movie.posterUrl
+                                    is MediaItem.SocialBuzzItem -> movie.posterUrl
+                                },
                                 contentDescription = movie.title,
                                 modifier = Modifier.fillMaxSize()
                             )
