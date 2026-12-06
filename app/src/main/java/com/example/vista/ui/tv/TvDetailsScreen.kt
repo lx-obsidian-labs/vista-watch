@@ -31,7 +31,7 @@ fun TvDetailsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(com.example.vista.ui.theme.ThemeColors.background)
     ) {
         val movie = uiState.movie
         val series = uiState.series
