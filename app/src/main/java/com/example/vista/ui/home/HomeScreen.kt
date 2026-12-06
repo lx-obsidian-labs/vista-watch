@@ -98,7 +98,7 @@ fun HomeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             PullToRefreshWrapper(
@@ -221,7 +221,7 @@ fun HomeScreen(
         ModalBottomSheet(
             onDismissRequest = { floatingAssistant.cancel(); showAssistant = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = Background,
+            containerColor = ThemeColors.background,
             dragHandle = { BottomSheetDefaults.DragHandle(color = MutedText) }
         ) {
             Box(Modifier.fillMaxWidth().fillMaxHeight(0.92f)) {
