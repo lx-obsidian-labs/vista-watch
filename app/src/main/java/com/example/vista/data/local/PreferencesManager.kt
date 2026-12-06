@@ -420,7 +420,7 @@ class PreferencesManager @Inject constructor(
             notificationNewSeasons = prefs[Keys.NOTIF_NEW_SEASONS] ?: true,
             notificationReleases = prefs[Keys.NOTIF_RELEASES] ?: true,
             notificationTvGuideReminders = prefs[Keys.NOTIF_TV_GUIDE] ?: true,
-            shareDiagnostics = prefs[Keys.SHARE_DIAGNOSTICS] ?: true,
+            shareDiagnostics = prefs[Keys.SHARE_DIAGNOSTICS] ?: false,
             audioLanguage = prefs[Keys.AUDIO_LANGUAGE] ?: "Original",
             doubleTapToSeekSeconds = prefs[Keys.DOUBLE_TAP_TO_SEEK] ?: 10,
             showAdultContent = adultAllowed && (prefs[Keys.SHOW_ADULT_CONTENT] ?: false),
