@@ -35,10 +35,7 @@ import androidx.tv.material3.*
 import com.example.vista.domain.model.toMediaItem
 import com.example.vista.domain.model.watchlistKey
 import com.example.vista.ui.search.SearchViewModel
-import com.example.vista.ui.theme.Background
-import com.example.vista.ui.theme.MutedText
-import com.example.vista.ui.theme.PrimaryText
-import com.example.vista.ui.theme.RaisedSurface
+import com.example.vista.ui.theme.ThemeColors
 
 /**
  * TV search: D-pad friendly, voice-first. A remote keyboard is painful, so the microphone is the
@@ -91,7 +88,7 @@ fun TvSearchScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(com.example.vista.ui.theme.ThemeColors.background)
+            .background(ThemeColors.background)
             .padding(horizontal = 64.dp, vertical = 40.dp)
     ) {
         // Header: back, title, voice
@@ -108,7 +105,7 @@ fun TvSearchScreen(
                 Text(
                     text = "Search",
                     style = MaterialTheme.typography.displaySmall,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Black
                 )
             }
@@ -129,13 +126,13 @@ fun TvSearchScreen(
                 viewModel.onQueryChange(it)
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Type a title, actor, or genre...", color = MutedText) },
+            placeholder = { Text("Type a title, actor, or genre...", color = ThemeColors.mutedText) },
             singleLine = true,
             shape = RoundedCornerShape(16.dp),
             colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = com.example.vista.ui.theme.Accent,
                 unfocusedBorderColor = Color.White.copy(alpha = 0.12f),
-                focusedContainerColor = RaisedSurface,
+                focusedContainerColor = ThemeColors.raisedSurface,
                 unfocusedContainerColor = RaisedSurface,
                 focusedTextColor = PrimaryText,
                 unfocusedTextColor = PrimaryText
