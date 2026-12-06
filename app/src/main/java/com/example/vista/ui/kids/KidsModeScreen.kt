@@ -92,7 +92,7 @@ fun KidsModeScreen(navController: NavController, viewModel: KidsViewModel = hilt
 
     BackHandler { showExit = true }
 
-    Box(Modifier.fillMaxSize().background(Background)) {
+    Box(Modifier.fillMaxSize().background(ThemeColors.background)) {
         Column(Modifier.fillMaxSize()) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 18.dp),
