@@ -44,7 +44,7 @@ class VistaAnalytics @Inject constructor(
         BuildConfig.VISTA_ANALYTICS_BASE_URL.isNotBlank()
 
     @Volatile
-    private var consentEnabled = true
+    private var consentEnabled = false
 
     init {
         instance = this
