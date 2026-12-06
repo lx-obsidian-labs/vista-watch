@@ -69,11 +69,11 @@ fun DetailsScreen(
                     Icon(
                         imageVector = Icons.Outlined.ErrorOutline,
                         contentDescription = null,
-                        tint = MutedText,
+                        tint = ThemeColors.mutedText,
                         modifier = Modifier.size(64.dp)
                     )
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text(ViewUtils.formatError(uiState.error), color = PrimaryText, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    Text(ViewUtils.formatError(uiState.error), color = ThemeColors.primaryText, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     Spacer(modifier = Modifier.height(24.dp))
                     Button(
                         onClick = { 
@@ -83,7 +83,7 @@ fun DetailsScreen(
                         colors = ButtonDefaults.buttonColors(containerColor = Accent),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Retry", color = PrimaryText, fontWeight = FontWeight.Bold)
+                        Text("Retry", color = ThemeColors.primaryText, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -333,7 +333,7 @@ private fun MovieDetailsContent(
                     modifier = Modifier.size(44.dp).border(0.5.dp, Color.White.copy(alpha = 0.1f), CircleShape)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = PrimaryText, modifier = Modifier.size(20.dp))
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = ThemeColors.primaryText, modifier = Modifier.size(20.dp))
                     }
                 }
                 
@@ -347,7 +347,7 @@ private fun MovieDetailsContent(
                     modifier = Modifier.size(44.dp).border(0.5.dp, Color.White.copy(alpha = 0.1f), CircleShape)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.Share, contentDescription = "Share", tint = PrimaryText, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Outlined.Share, contentDescription = "Share", tint = ThemeColors.primaryText, modifier = Modifier.size(20.dp))
                     }
                 }
             }
@@ -365,7 +365,7 @@ private fun MovieDetailsContent(
                     letterSpacing = (-1.5).sp,
                     lineHeight = 40.sp
                 ),
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 maxLines = 3
             )
             
@@ -400,7 +400,7 @@ private fun MovieDetailsContent(
                 Text(
                     text = "${movie.releaseYear ?: "N/A"}  •  ${movie.runtimeMinutes ?: "?"} min",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = SecondaryText,
+                    color = ThemeColors.secondaryText,
                     fontWeight = FontWeight.Medium
                 )
 
@@ -413,7 +413,7 @@ private fun MovieDetailsContent(
                         Text(
                             text = movie.ageRating,
                             style = MaterialTheme.typography.labelSmall,
-                            color = PrimaryText,
+                            color = ThemeColors.primaryText,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                             fontWeight = FontWeight.Black
                         )
@@ -475,7 +475,7 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(20.dp),
-            color = RaisedSurface.copy(alpha = 0.5f),
+            color = ThemeColors.raisedSurface.copy(alpha = 0.5f),
             shape = RoundedCornerShape(24.dp),
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.05f))
         ) {
@@ -483,7 +483,7 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                 Text(
                     "Overview",
                     style = MaterialTheme.typography.titleLarge,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(16.dp))
@@ -493,7 +493,7 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                     Text(
                         text = ViewUtils.sanitizeText(movie.overview),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = SecondaryText,
+                        color = ThemeColors.secondaryText,
                         lineHeight = 28.sp,
                         letterSpacing = 0.2.sp,
                         maxLines = if (expanded) Int.MAX_VALUE else 4,
@@ -522,7 +522,7 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                                 Text(
                                     text = genre.name,
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = MutedText,
+                                    color = ThemeColors.mutedText,
                                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                                     fontWeight = FontWeight.Bold
                                 )
@@ -539,7 +539,7 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                 Text(
                     text = "Top Cast",
                     style = MaterialTheme.typography.titleLarge,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(12.dp))
@@ -563,14 +563,14 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                             Text(
                                 text = member.name,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = PrimaryText,
+                                color = ThemeColors.primaryText,
                                 maxLines = 1,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
                             Text(
                                 text = member.character ?: "",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MutedText,
+                                color = ThemeColors.mutedText,
                                 maxLines = 1,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
@@ -586,14 +586,14 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                 Text(
                     text = "Where to Watch",
                     style = MaterialTheme.typography.titleLarge,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(streamingSources) { source ->
                         Surface(
-                            color = CardSurface,
+                            color = ThemeColors.cardSurface,
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.border(0.5.dp, Color.White.copy(alpha = 0.05f), RoundedCornerShape(12.dp))
                         ) {
@@ -604,7 +604,7 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                                 Text(
                                     text = source.name,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = PrimaryText,
+                                    color = ThemeColors.primaryText,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
@@ -630,7 +630,7 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
         // Trailers
         if (videos.isNotEmpty()) {
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
-                Text("Trailers & Videos", style = MaterialTheme.typography.titleMedium, color = PrimaryText, fontWeight = FontWeight.Bold)
+                Text("Trailers & Videos", style = MaterialTheme.typography.titleMedium, color = ThemeColors.primaryText, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(12.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(videos.filter { it.type == "Trailer" || it.type == "Teaser" }) { video ->
@@ -638,11 +638,11 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                             modifier = Modifier
                                 .width(200.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(RaisedSurface)
+                                .background(ThemeColors.raisedSurface)
                                 .clickable { onTrailerClick(video.key, video.name) }
                         ) {
                             // Video thumbnail
-                            Box(modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(CardSurface)) {
+                            Box(modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(ThemeColors.cardSurface)) {
                                 CoilImage(
                                     url = "https://img.youtube.com/vi/${video.key}/mqdefault.jpg",
                                     contentDescription = video.name,
@@ -664,13 +664,13 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                                 Text(
                                     video.name,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = PrimaryText,
+                                    color = ThemeColors.primaryText,
                                     maxLines = 1
                                 )
                                 Text(
                                     video.type,
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MutedText
+                                    color = ThemeColors.mutedText
                                 )
                             }
                         }
@@ -682,7 +682,7 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
         // Similar
         if (similarMovies.isNotEmpty()) {
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
-                Text("More Like This", style = MaterialTheme.typography.titleMedium, color = PrimaryText, fontWeight = FontWeight.Bold)
+                Text("More Like This", style = MaterialTheme.typography.titleMedium, color = ThemeColors.primaryText, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(12.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(similarMovies) { movie ->
@@ -786,7 +786,7 @@ private fun SeriesDetailsContent(
                     modifier = Modifier.size(44.dp).border(0.5.dp, Color.White.copy(alpha = 0.1f), CircleShape)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = PrimaryText, modifier = Modifier.size(20.dp))
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = ThemeColors.primaryText, modifier = Modifier.size(20.dp))
                     }
                 }
                 
@@ -800,7 +800,7 @@ private fun SeriesDetailsContent(
                     modifier = Modifier.size(44.dp).border(0.5.dp, Color.White.copy(alpha = 0.1f), CircleShape)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.Share, contentDescription = "Share", tint = PrimaryText, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Outlined.Share, contentDescription = "Share", tint = ThemeColors.primaryText, modifier = Modifier.size(20.dp))
                     }
                 }
             }
@@ -818,7 +818,7 @@ private fun SeriesDetailsContent(
                     letterSpacing = (-1.5).sp,
                     lineHeight = 40.sp
                 ),
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 maxLines = 3
             )
             
@@ -853,7 +853,7 @@ private fun SeriesDetailsContent(
                 Text(
                     text = "${series.firstAirYear ?: "N/A"}  •  ${series.totalSeasons} Seasons",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = SecondaryText,
+                    color = ThemeColors.secondaryText,
                     fontWeight = FontWeight.Medium
                 )
 
@@ -866,7 +866,7 @@ private fun SeriesDetailsContent(
                         Text(
                             text = series.ageRating,
                             style = MaterialTheme.typography.labelSmall,
-                            color = PrimaryText,
+                            color = ThemeColors.primaryText,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                             fontWeight = FontWeight.Black
                         )
@@ -928,7 +928,7 @@ private fun SeriesDetailsContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(20.dp),
-            color = RaisedSurface.copy(alpha = 0.5f),
+            color = ThemeColors.raisedSurface.copy(alpha = 0.5f),
             shape = RoundedCornerShape(24.dp),
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.05f))
         ) {
@@ -936,7 +936,7 @@ private fun SeriesDetailsContent(
                 Text(
                     "Overview",
                     style = MaterialTheme.typography.titleLarge,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(16.dp))
@@ -946,7 +946,7 @@ private fun SeriesDetailsContent(
                     Text(
                         text = ViewUtils.sanitizeText(series.overview),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = SecondaryText,
+                        color = ThemeColors.secondaryText,
                         lineHeight = 28.sp,
                         letterSpacing = 0.2.sp,
                         maxLines = if (expanded) Int.MAX_VALUE else 4,
@@ -971,7 +971,7 @@ private fun SeriesDetailsContent(
                 Text(
                     text = "Top Cast",
                     style = MaterialTheme.typography.titleLarge,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(12.dp))
@@ -995,14 +995,14 @@ private fun SeriesDetailsContent(
                             Text(
                                 text = member.name,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = PrimaryText,
+                                color = ThemeColors.primaryText,
                                 maxLines = 1,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
                             Text(
                                 text = member.character ?: "",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MutedText,
+                                color = ThemeColors.mutedText,
                                 maxLines = 1,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
@@ -1018,14 +1018,14 @@ private fun SeriesDetailsContent(
                 Text(
                     text = "Where to Watch",
                     style = MaterialTheme.typography.titleLarge,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(streamingSources) { source ->
                         Surface(
-                            color = CardSurface,
+                            color = ThemeColors.cardSurface,
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.border(0.5.dp, Color.White.copy(alpha = 0.05f), RoundedCornerShape(12.dp))
                         ) {
@@ -1036,7 +1036,7 @@ private fun SeriesDetailsContent(
                                 Text(
                                     text = source.name,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = PrimaryText,
+                                    color = ThemeColors.primaryText,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
@@ -1062,7 +1062,7 @@ private fun SeriesDetailsContent(
         // Trailers for series
         if (videos.isNotEmpty()) {
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
-                Text("Trailers & Videos", style = MaterialTheme.typography.titleMedium, color = PrimaryText, fontWeight = FontWeight.Bold)
+                Text("Trailers & Videos", style = MaterialTheme.typography.titleMedium, color = ThemeColors.primaryText, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(12.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(videos.filter { it.type == "Trailer" || it.type == "Teaser" }) { video ->
@@ -1070,13 +1070,13 @@ private fun SeriesDetailsContent(
                             modifier = Modifier
                                 .width(200.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(RaisedSurface)
+                                .background(ThemeColors.raisedSurface)
                                 .clickable {
                                     haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                                     onTrailerClick(video.key, video.name)
                                 }
                         ) {
-                            Box(modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(CardSurface)) {
+                            Box(modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(ThemeColors.cardSurface)) {
                                 CoilImage(
                                     url = "https://img.youtube.com/vi/${video.key}/mqdefault.jpg",
                                     contentDescription = video.name,
@@ -1094,8 +1094,8 @@ private fun SeriesDetailsContent(
                                 )
                             }
                             Column(modifier = Modifier.padding(8.dp)) {
-                                Text(video.name, style = MaterialTheme.typography.bodySmall, color = PrimaryText, maxLines = 1)
-                                Text(video.type, style = MaterialTheme.typography.labelSmall, color = MutedText)
+                                Text(video.name, style = MaterialTheme.typography.bodySmall, color = ThemeColors.primaryText, maxLines = 1)
+                                Text(video.type, style = MaterialTheme.typography.labelSmall, color = ThemeColors.mutedText)
                             }
                         }
                     }
@@ -1105,7 +1105,7 @@ private fun SeriesDetailsContent(
 
         // Season selector
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
-            Text("Episodes", style = MaterialTheme.typography.titleMedium, color = PrimaryText, fontWeight = FontWeight.Bold)
+            Text("Episodes", style = MaterialTheme.typography.titleMedium, color = ThemeColors.primaryText, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(12.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items((1..series.totalSeasons).toList()) { season ->
@@ -1117,7 +1117,7 @@ private fun SeriesDetailsContent(
                         },
                         label = { Text("Season $season") },
                         colors = FilterChipDefaults.filterChipColors(
-                            containerColor = CardSurface,
+                            containerColor = ThemeColors.cardSurface,
                             selectedContainerColor = Accent
                         )
                     )
@@ -1164,7 +1164,7 @@ private fun SeriesDetailsContent(
                             Text(
                                 text = "No episodes available for this season",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MutedText
+                                color = ThemeColors.mutedText
                             )
                         }
                     }
@@ -1175,7 +1175,7 @@ private fun SeriesDetailsContent(
         // More Like This
         if (similarSeries.isNotEmpty()) {
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
-                Text("More Like This", style = MaterialTheme.typography.titleMedium, color = PrimaryText, fontWeight = FontWeight.Bold)
+                Text("More Like This", style = MaterialTheme.typography.titleMedium, color = ThemeColors.primaryText, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(12.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(similarSeries) { series ->
@@ -1219,7 +1219,7 @@ private fun EpisodeCard(
                 .width(140.dp)
                 .aspectRatio(16f / 9f)
                 .clip(RoundedCornerShape(8.dp))
-                .background(CardSurface)
+                .background(ThemeColors.cardSurface)
         ) {
             CoilImage(
                 url = episode.stillUrl ?: episode.thumbnailUrl,
@@ -1239,7 +1239,7 @@ private fun EpisodeCard(
                     Text(
                         text = "${episode.runtimeMinutes}m",
                         style = MaterialTheme.typography.labelSmall,
-                        color = PrimaryText,
+                        color = ThemeColors.primaryText,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                     )
                 }
@@ -1267,7 +1267,7 @@ private fun EpisodeCard(
             Text(
                 text = "${episode.episodeNumber}. ${episode.title}",
                 style = MaterialTheme.typography.titleMedium,
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1278,7 +1278,7 @@ private fun EpisodeCard(
                 Text(
                     text = ViewUtils.sanitizeText(episode.overview),
                     style = MaterialTheme.typography.bodySmall,
-                    color = SecondaryText,
+                    color = ThemeColors.secondaryText,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                     lineHeight = 16.sp
@@ -1301,7 +1301,7 @@ private fun EpisodeSkeleton() {
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(RaisedSurface)
+            .background(ThemeColors.raisedSurface)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
