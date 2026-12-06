@@ -99,11 +99,11 @@ fun KidsModeScreen(navController: NavController, viewModel: KidsViewModel = hilt
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = { showExit = true }) {
-                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Exit Kids mode", tint = PrimaryText)
+                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Exit Kids mode", tint = ThemeColors.primaryText)
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("Vista Kids", color = PrimaryText, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
-                    Text("A small, safe corner of Vista", color = SecondaryText, style = MaterialTheme.typography.bodySmall)
+                    Text("Vista Kids", color = ThemeColors.primaryText, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
+                    Text("A small, safe corner of Vista", color = ThemeColors.secondaryText, style = MaterialTheme.typography.bodySmall)
                 }
                 IconButton(onClick = { navController.navigate(Screen.AiAssistant.route) }) {
                     Icon(Icons.Outlined.AutoAwesome, "Ask Vista", tint = Accent)
@@ -113,7 +113,7 @@ fun KidsModeScreen(navController: NavController, viewModel: KidsViewModel = hilt
             when {
                 state.loading -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = Accent) }
                 state.error != null -> Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
-                    Text(state.error ?: "Something went wrong", color = SecondaryText)
+                    Text(state.error ?: "Something went wrong", color = ThemeColors.secondaryText)
                     Spacer(Modifier.height(12.dp))
                     Button(onClick = viewModel::load) { Text("Try again") }
                 }
@@ -145,7 +145,7 @@ fun KidsModeScreen(navController: NavController, viewModel: KidsViewModel = hilt
                 text = {
                     if (state.hasPin) {
                         Column {
-                            Text("Enter the parental PIN to return to Vista.", color = SecondaryText)
+                            Text("Enter the parental PIN to return to Vista.", color = ThemeColors.secondaryText)
                             Spacer(Modifier.height(12.dp))
                             OutlinedTextField(
                                 value = pin,
@@ -159,7 +159,7 @@ fun KidsModeScreen(navController: NavController, viewModel: KidsViewModel = hilt
                             if (pinError) Text("That PIN is not correct.", color = ErrorAccent, style = MaterialTheme.typography.bodySmall)
                         }
                     } else {
-                        Text("No parental PIN is set. You can return to the full Vista experience.", color = SecondaryText)
+                        Text("No parental PIN is set. You can return to the full Vista experience.", color = ThemeColors.secondaryText)
                     }
                 },
                 confirmButton = {

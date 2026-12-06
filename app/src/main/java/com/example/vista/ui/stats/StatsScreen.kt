@@ -68,14 +68,14 @@ fun StatsScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = "Nothing to show yet",
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "Start watching something and your viewing stats will appear here",
-                    color = MutedText,
+                    color = ThemeColors.mutedText,
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -93,7 +93,7 @@ fun StatsScreen(
                 Text(
                     text = "Your Stats",
                     style = MaterialTheme.typography.headlineMedium,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Black,
                     letterSpacing = (-0.5).sp
                 )
@@ -203,7 +203,7 @@ private fun StatTile(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        color = CardSurface,
+        color = ThemeColors.cardSurface,
         shape = RoundedCornerShape(16.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -216,7 +216,7 @@ private fun StatTile(
             Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = value,
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 fontWeight = FontWeight.Black,
                 fontSize = if (valueIsTitle) 18.sp else 28.sp,
                 maxLines = if (valueIsTitle) 2 else 1,
@@ -224,14 +224,14 @@ private fun StatTile(
             )
             Text(
                 text = label,
-                color = MutedText,
+                color = ThemeColors.mutedText,
                 style = MaterialTheme.typography.labelMedium
             )
             caption?.let {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = it,
-                    color = MutedText.copy(alpha = 0.7f),
+                    color = ThemeColors.mutedText.copy(alpha = 0.7f),
                     style = MaterialTheme.typography.labelSmall
                 )
             }

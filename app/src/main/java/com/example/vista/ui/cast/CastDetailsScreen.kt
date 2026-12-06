@@ -68,13 +68,13 @@ fun CastDetailsScreen(
                         modifier = Modifier.size(64.dp)
                     )
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text(ViewUtils.formatError(uiState.error), color = PrimaryText)
+                    Text(ViewUtils.formatError(uiState.error), color = ThemeColors.primaryText)
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(
                         onClick = { viewModel.retry() },
                         colors = ButtonDefaults.buttonColors(containerColor = Accent)
                     ) {
-                        Text("Retry", color = PrimaryText)
+                        Text("Retry", color = ThemeColors.primaryText)
                     }
                 }
             }
@@ -140,12 +140,7 @@ private fun CastDetailsContent(
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                colors = listOf(
-                                    Color.Transparent,
-                                    Color.Transparent,
-                                    Color.Transparent,
-                                    Background
-                                )
+                                colors = listOf(Color.Transparent, Color.Transparent, Color.Transparent, ThemeColors.background)
                             )
                         )
                 )
@@ -179,7 +174,7 @@ private fun CastDetailsContent(
                 Text(
                     text = person.name,
                     style = MaterialTheme.typography.headlineMedium,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Black,
                     letterSpacing = (-1).sp
                 )
@@ -222,14 +217,14 @@ private fun CastDetailsContent(
                     Text(
                         text = "Biography",
                         style = MaterialTheme.typography.titleMedium,
-                        color = PrimaryText,
+                        color = ThemeColors.primaryText,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = person.biography,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = SecondaryText,
+                        color = ThemeColors.secondaryText,
                         lineHeight = 22.sp,
                         maxLines = if (expandedBio) Int.MAX_VALUE else 5,
                         overflow = TextOverflow.Ellipsis
@@ -257,7 +252,7 @@ private fun CastDetailsContent(
                     Text(
                         text = "Movies (${person.movieCredits.size})",
                         style = MaterialTheme.typography.titleMedium,
-                        color = PrimaryText,
+                        color = ThemeColors.primaryText,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(12.dp))
@@ -289,7 +284,7 @@ private fun CastDetailsContent(
                     Text(
                         text = "TV Shows (${person.tvCredits.size})",
                         style = MaterialTheme.typography.titleMedium,
-                        color = PrimaryText,
+                        color = ThemeColors.primaryText,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(12.dp))
@@ -323,14 +318,14 @@ private fun DetailRow(label: String, value: String) {
         Text(
             text = "$label: ",
             style = MaterialTheme.typography.bodyMedium,
-            color = MutedText,
+            color = ThemeColors.mutedText,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.width(80.dp)
         )
         Text(
             text = value,
             style = MaterialTheme.typography.bodyMedium,
-            color = SecondaryText
+            color = ThemeColors.secondaryText
         )
     }
 }
