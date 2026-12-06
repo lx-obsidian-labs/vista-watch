@@ -46,8 +46,7 @@ own website.
   notification; the reminder respects the notification master switch and the OS permission, skips
   titles you have already watched, and opens the right screen when tapped.
 - **First-party analytics** - Privacy-safe, no-PII usage events (opens, playback, shares, Movie of
-  the Day interactions) to the app's own Cloudflare site + D1, with an opt-out-by-default design
-  (disabled without `VISTA_ANALYTICS_KEY`). See `DEPLOYMENT.md`.
+  the Day interactions) to the app's own Cloudflare site + D1, with an opt-in design for new installs (disabled until the viewer enables diagnostics and the build has analytics configuration). See `DEPLOYMENT.md`.
 - **Sharing** - Share any title from its details screen. One tap to WhatsApp, or the native share
   sheet for Facebook, TikTok and anything else; falls back to the sheet when WhatsApp is absent.
 - **Onboarding** - Cinematic first-run introduction (brand tour + personal name) and a
