@@ -358,7 +358,7 @@ private fun AnnouncementsSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = CardSurface,
+        containerColor = ThemeColors.cardSurface,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     ) {
         Column(
@@ -521,7 +521,7 @@ private fun QuickPreviewSheet(
                         .background(
                             Brush.verticalGradient(
                                 0f to Color.Transparent,
-                                1f to CardSurface
+                                1f to ThemeColors.cardSurface
                             )
                         )
                 )
@@ -763,7 +763,7 @@ private fun HomeContent(
         )
 
         if (sections.any { it.isSavedCatalog }) {
-            Surface(color = RaisedSurface, shape = RoundedCornerShape(12.dp),
+            Surface(color = ThemeColors.raisedSurface, shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.CloudOff, null, tint = SecondaryText)
@@ -1433,7 +1433,7 @@ private fun Top10Card(
                 .width(130.dp)
                 .align(Alignment.CenterEnd)
                 .clip(RoundedCornerShape(8.dp))
-                .background(CardSurface)
+                .background(ThemeColors.cardSurface)
                 .border(BorderStroke(0.5.dp, Color.White.copy(alpha = 0.1f)), RoundedCornerShape(8.dp))
         ) {
             CoilImage(
@@ -1461,7 +1461,7 @@ private fun ContinueWatchingCard(
                 .height(90.dp)
                 .clip(RoundedCornerShape(8.dp))
         ) {
-            Box(modifier = Modifier.fillMaxSize().background(RaisedSurface))
+            Box(modifier = Modifier.fillMaxSize().background(ThemeColors.raisedSurface))
 
             // Portrait poster cropped to a 16:9 tile. playback_history has no backdrop column, so
             // this is the poster scaled to fill with the top and bottom of the artwork cropped -
