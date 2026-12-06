@@ -1009,7 +1009,7 @@ private fun PrivacyHistoryPage(viewModel: SettingsViewModel, uiState: SettingsUi
     SettingsGroup {
         SettingsSwitchRow(
             title = "Share diagnostics & usage",
-            subtitle = "Anonymous crash reports help us fix issues faster",
+            subtitle = "Share anonymous usage and diagnostic events to help improve Vista. Off by default.",
             checked = uiState.shareDiagnostics,
             onCheckedChange = { viewModel.updateShareDiagnostics(it) }
         )
