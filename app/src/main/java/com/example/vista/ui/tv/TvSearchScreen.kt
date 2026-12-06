@@ -10,6 +10,8 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -90,6 +92,7 @@ fun TvSearchScreen(
             .fillMaxSize()
             .background(ThemeColors.background)
             .padding(horizontal = 64.dp, vertical = 40.dp)
+            .then(if (typedQuery.isBlank()) Modifier.verticalScroll(rememberScrollState()) else Modifier)
     ) {
         // Header: back, title, voice
         Row(
@@ -231,6 +234,10 @@ fun TvSearchScreen(
                         color = ThemeColors.mutedText,
                         style = MaterialTheme.typography.bodyLarge
                     )
+                    Spacer(Modifier.height(16.dp))
+                    Button(onClick = { viewModel.search(typedQuery) }) {
+                        Text("Try Again")
+                    }
                 }
                 results.isEmpty() -> {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
@@ -251,7 +258,7 @@ fun TvSearchScreen(
                 else -> {
                     LazyVerticalGrid(
                         state = resultGridState,
-                        columns = GridCells.Adaptive(160.dp),
+                        columns = GridCells.Adaptive(minSize = 200.dp),
                         verticalArrangement = Arrangement.spacedBy(20.dp),
                         horizontalArrangement = Arrangement.spacedBy(20.dp),
                         modifier = Modifier.fillMaxSize().focusRestorer().focusGroup(),
