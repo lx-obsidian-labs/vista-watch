@@ -191,7 +191,7 @@ fun DiscoverScreen(
                                     modifier = Modifier
                                         .padding(vertical = 16.dp)
                                         .clip(RoundedCornerShape(12.dp))
-                                        .background(CardSurface.copy(alpha = 0.4f))
+                                        .background(ThemeColors.cardSurface.copy(alpha = 0.62f))
                                 )
                             }
                             
@@ -231,7 +231,7 @@ private fun DiscoverHeader(
         Text(
             text = "Discover",
             style = MaterialTheme.typography.headlineMedium,
-            color = PrimaryText,
+            color = ThemeColors.primaryText,
             fontWeight = FontWeight.Black,
             letterSpacing = (-0.5).sp
         )
@@ -267,7 +267,7 @@ private fun DiscoverHeader(
                     Text(
                         text = tab.displayName,
                         style = MaterialTheme.typography.labelLarge,
-                        color = if (isSelected) PrimaryText else MutedText,
+                        color = if (isSelected) PrimaryText else ThemeColors.mutedText,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                     )
                 }
@@ -346,13 +346,13 @@ private fun DiscoverErrorContent(
             Icon(
                 imageVector = Icons.Outlined.ErrorOutline,
                 contentDescription = null,
-                tint = MutedText,
+                tint = ThemeColors.mutedText,
                 modifier = Modifier.size(64.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 ViewUtils.formatError(message),
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 style = MaterialTheme.typography.bodyLarge
             )
             Spacer(modifier = Modifier.height(16.dp))
@@ -383,14 +383,14 @@ private fun DiscoverEmptyContent(
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 message,
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 "Try a different category or check back later",
-                color = MutedText,
+                color = ThemeColors.mutedText,
                 style = MaterialTheme.typography.bodyMedium
             )
         }
