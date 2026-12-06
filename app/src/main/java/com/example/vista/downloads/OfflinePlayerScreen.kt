@@ -5,10 +5,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.dp\nimport com.example.vista.ui.theme.ThemeColors
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -68,9 +67,9 @@ fun OfflinePlayerScreen(navController: NavController, viewModel: OfflinePlayerVi
             viewModel.downloads.endReading(viewModel.id)
         }
     }
-    Column(Modifier.fillMaxSize().background(Color.Black)) {
-        TextButton(onClick = { navController.popBackStack() }) { Text("Back to Downloads · Offline playback") }
-        if (error != null) Text(error.orEmpty(), color = Color.White, modifier = Modifier.padding(24.dp))
+    Column(Modifier.fillMaxSize().background(ThemeColors.background)) {
+        TextButton(onClick = { navController.popBackStack() }) { Text("Back to Downloads · Offline playback", color = ThemeColors.primaryText) }
+        if (error != null) Column(Modifier.fillMaxWidth().weight(1f).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {\n            Text("Offline playback unavailable", color = ThemeColors.primaryText, style = MaterialTheme.typography.titleLarge)\n            Text(error.orEmpty(), color = ThemeColors.secondaryText)\n            Button(onClick = { navController.popBackStack() }) { Text("Back to Downloads") }\n        }
         else if (player == null) LinearProgressIndicator(Modifier.fillMaxWidth())
         player?.let { actual -> AndroidView(factory = { PlayerView(it).apply { this.player = actual; keepScreenOn = true } },
             modifier = Modifier.fillMaxWidth().weight(1f), onRelease = { it.player = null }) }
