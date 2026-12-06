@@ -57,7 +57,7 @@ fun SearchScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         // Search bar - Elevated
         Surface(
