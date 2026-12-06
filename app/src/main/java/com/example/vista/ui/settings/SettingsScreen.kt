@@ -104,7 +104,7 @@ fun SettingsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
             .statusBarsPadding()
     ) {
         Row(
