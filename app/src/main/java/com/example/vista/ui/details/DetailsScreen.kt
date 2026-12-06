@@ -432,7 +432,7 @@ private fun MovieDetailsContent(
                             haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                             onWatchClick()
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = PrimaryText),
+                        colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = ThemeColors.primaryText),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.weight(1f).height(54.dp)
                     ) {
@@ -462,7 +462,7 @@ if (isInWatchlist) Accent.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.1f)
                             Icon(
                                 imageVector = if (isInWatchlist) Icons.Outlined.Check else Icons.Outlined.Add,
                                 contentDescription = null,
-                                tint = if (isInWatchlist) Accent else PrimaryText
+                                tint = if (isInWatchlist) Accent else ThemeColors.primaryText
                             )
                         }
                     }
