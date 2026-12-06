@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -132,10 +131,6 @@ fun MediaCard(
         modifier = baseModifier.then(tapModifier).semantics {
             role = Role.Button
             contentDescription = item.title
-            onClick(label = "Open ${item.title}") {
-                onClick()
-                true
-            }
         }
     ) {
         Box(
