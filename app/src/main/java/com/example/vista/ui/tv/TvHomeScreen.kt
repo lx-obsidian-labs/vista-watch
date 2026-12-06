@@ -348,7 +348,12 @@ fun TvMediaCard(
             .border(2.dp, borderColor, RoundedCornerShape(6.dp))
     ) {
         com.example.vista.ui.components.CoilImage(
-            url = item.posterUrl,
+            url = when (item) {
+                is MediaItem.MovieItem -> item.backdropUrl ?: item.posterUrl
+                is MediaItem.SeriesItem -> item.backdropUrl ?: item.posterUrl
+                is MediaItem.ContinueWatchingItem -> item.backdropUrl ?: item.posterUrl
+                is MediaItem.SocialBuzzItem -> item.posterUrl
+            },
             contentDescription = item.title,
             modifier = Modifier.fillMaxSize()
         )
