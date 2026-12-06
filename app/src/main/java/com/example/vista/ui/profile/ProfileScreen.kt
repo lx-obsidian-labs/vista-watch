@@ -284,7 +284,7 @@ private fun EditProfileDialog(
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Accent,
-                        unfocusedBorderColor = MutedText.copy(alpha = 0.3f),
+                        unfocusedBorderColor = ThemeColors.mutedText.copy(alpha = 0.3f),
                         focusedTextColor = ThemeColors.primaryText,
                         unfocusedTextColor = ThemeColors.primaryText
                     ),
@@ -580,7 +580,7 @@ private fun ProfileMenuItem(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (titleColor == Accent) Accent else MutedText,
+                tint = if (titleColor == Accent) Accent else ThemeColors.mutedText,
                 modifier = Modifier.size(20.dp)
             )
         }
