@@ -178,6 +178,31 @@ fun TvDetailsScreen(
                     }
                 }
             }
+        } else {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = "Title unavailable",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = PrimaryText
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = "This title could not be displayed. Try loading it again or return to browsing.",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = SecondaryText
+                    )
+                    Spacer(Modifier.height(24.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        androidx.tv.material3.Button(onClick = { viewModel.retry() }) {
+                            Text("Retry")
+                        }
+                        androidx.tv.material3.OutlinedButton(onClick = onBackClick) {
+                            Text("Go Back")
+                        }
+                    }
+                }
+            }
         }
     }
 }

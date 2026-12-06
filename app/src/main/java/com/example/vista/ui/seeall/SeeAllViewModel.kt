@@ -112,12 +112,12 @@ class SeeAllViewModel @Inject constructor(
                     if (isInitial) {
                         it.copy(
                             isLoading = false,
-                            items = content.distinctBy { item -> item.id },
+                            items = content.distinctBy { item -> item.watchlistKey() },
                             currentPage = page,
                             hasMore = content.isNotEmpty()
                         )
                     } else {
-                        val combinedItems = (it.items + content).distinctBy { item -> item.id }
+                        val combinedItems = (it.items + content).distinctBy { item -> item.watchlistKey() }
                         it.copy(
                             isLoadingMore = false,
                             items = combinedItems,
