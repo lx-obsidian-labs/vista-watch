@@ -16,6 +16,14 @@ VersionCode **20**. AI entertainment and spoken-conversation development.
 
 These are development changes, not evidence of public deployment or completed live microphone/audio testing. See `docs/AI_ENTERTAINMENT_VOICE_DEVELOPMENT.md`.
 
+### Investor-readiness branch
+- Added an Android CI workflow for unit tests, lint and debug assembly, alongside backend tests.
+- Fixed Home and Settings root surfaces to respect the selected theme background.
+- Made diagnostics sharing opt-in for new installations and fail-closed until saved consent loads; clarified the Settings disclosure.
+- Added `INVESTOR_READINESS_AUDIT.md` to track security, feature verification, release evidence and licensing diligence.
+
+These changes are being evaluated on `investor-readiness/development`; they are not yet part of a public release.
+
 ## [1.0.12] — Published 2026-11-17
 
 VersionCode **19**. First implementation: catalog continuity.
