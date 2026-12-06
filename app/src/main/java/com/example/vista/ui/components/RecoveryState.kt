@@ -38,11 +38,11 @@ fun RecoveryState(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Surface(
-                shape = RoundedCornerShape(24.dp), color = CardSurface,
-                border = BorderStroke(1.dp, PrimaryText.copy(alpha = 0.08f))
+                shape = RoundedCornerShape(24.dp), color = ThemeColors.cardSurface,
+                border = BorderStroke(1.dp, ThemeColors.primaryText.copy(alpha = 0.08f))
             ) {
                 Column(
-                    modifier = Modifier.background(Brush.verticalGradient(listOf(RaisedSurface, CardSurface)))
+                    modifier = Modifier.background(Brush.verticalGradient(listOf(ThemeColors.raisedSurface, ThemeColors.cardSurface)))
                         .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -51,9 +51,9 @@ fun RecoveryState(
                         Icon(icon, contentDescription = null, tint = AccentLight,
                             modifier = Modifier.padding(18.dp).size(30.dp))
                     }
-                    Text(title, color = PrimaryText, style = MaterialTheme.typography.headlineSmall,
+                    Text(title, color = ThemeColors.primaryText, style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                    Text(message, color = SecondaryText, style = MaterialTheme.typography.bodyMedium,
+                    Text(message, color = ThemeColors.secondaryText, style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center)
                     detail?.let {
                         Text(it, color = SecondaryText, style = MaterialTheme.typography.labelMedium,
@@ -66,7 +66,7 @@ fun RecoveryState(
                     }
                     if (secondaryLabel != null && onSecondary != null) {
                         TextButton(onClick = onSecondary, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                            Text(secondaryLabel, color = SecondaryText)
+                            Text(secondaryLabel, color = ThemeColors.secondaryText)
                         }
                     }
                 }
