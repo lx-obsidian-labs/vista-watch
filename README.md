@@ -143,6 +143,10 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 > `proguard-rules.pro` (`-keep class com.example.vista.data.remote.**`), so R8 can be re-enabled
 > later after a device smoke test if a smaller APK is desired.
 
+## Continuous integration
+
+GitHub Actions workflow `.github/workflows/android-ci.yml` runs Android unit tests, Android lint, a debug APK assembly, and backend Node.js tests on relevant pushes and pull requests. CI creates a clearly non-production Firebase configuration for build-time plugin validation; it does not sign or publish a release APK. See the workflow run for the actual result of each commit.
+
 ## Verifying a build
 
 ```powershell
