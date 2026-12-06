@@ -60,7 +60,7 @@ fun ShareMilestoneScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         Column(
             modifier = Modifier
