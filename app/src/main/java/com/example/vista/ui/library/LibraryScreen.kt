@@ -85,7 +85,7 @@ fun LibraryScreen(
             Text(
                 text = "Library",
                 style = MaterialTheme.typography.headlineMedium,
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 fontWeight = FontWeight.Black,
                 letterSpacing = (-0.5).sp
             )
@@ -119,7 +119,7 @@ fun LibraryScreen(
             when {
                 uiState.isLoading -> {
                     LazyVerticalGrid(
-                        columns = GridCells.Fixed(3),
+                        columns = GridCells.Adaptive(minSize = 108.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
@@ -131,7 +131,7 @@ fun LibraryScreen(
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(
                             text = uiState.error ?: "",
-                            color = MutedText,
+                            color = ThemeColors.mutedText,
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
