@@ -310,7 +310,7 @@ private fun MovieDetailsContent(
                         Brush.verticalGradient(
                             0.0f to Color.Black.copy(alpha = 0.5f),
                             0.4f to Color.Transparent,
-                            1.0f to Background
+                            1.0f to ThemeColors.background
                         )
                     )
             )
@@ -763,7 +763,7 @@ private fun SeriesDetailsContent(
                         Brush.verticalGradient(
                             0.0f to Color.Black.copy(alpha = 0.5f),
                             0.4f to Color.Transparent,
-                            1.0f to Background
+                            1.0f to ThemeColors.background
                         )
                     )
             )
@@ -885,7 +885,7 @@ private fun SeriesDetailsContent(
                             haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                             onWatchClick()
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = PrimaryText),
+                        colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = ThemeColors.primaryText),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.weight(1f).height(54.dp)
                     ) {
@@ -915,7 +915,7 @@ private fun SeriesDetailsContent(
                             Icon(
                                 imageVector = if (isInWatchlist) Icons.Outlined.Check else Icons.Outlined.Add,
                                 contentDescription = null,
-                                tint = if (isInWatchlist) Accent else PrimaryText
+                                tint = if (isInWatchlist) Accent else ThemeColors.primaryText
                             )
                         }
                     }
