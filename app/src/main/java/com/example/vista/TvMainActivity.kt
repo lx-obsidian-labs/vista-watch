@@ -208,11 +208,16 @@ private fun navigateToDetails(
 private fun TvUpdateHost(preferencesManager: PreferencesManager) {
     val updateState by InAppUpdateManager.updateState.collectAsStateWithLifecycle()
     var dismissed by remember { mutableStateOf(false) }
+    var mandatoryUpdate by remember { mutableStateOf(false) }
 
     val available = updateState as? UpdateState.UpdateAvailable
     val downloading = updateState as? UpdateState.Downloading
     val complete = updateState as? UpdateState.DownloadComplete
     val failed = updateState as? UpdateState.Failed
+
+    androidx.compose.runtime.LaunchedEffect(available) {
+        if (available != null) mandatoryUpdate = available.mandatory
+    }
 
     val context = androidx.compose.ui.platform.LocalContext.current
 
@@ -246,7 +251,12 @@ private fun TvUpdateHost(preferencesManager: PreferencesManager) {
                     Button(
                         onClick = {
                             if (available.mandatory) dismissed = true
-                            InAppUpdateManager.downloadUpdate(context, available.downloadUrl)
+                            InAppUpdateManager.downloadUpdate(
+                                context,
+                                available.downloadUrl,
+                                available.sha256,
+                                available.sizeBytes
+                            )
                         }
                     ) {
                         Text("Update")
@@ -283,7 +293,7 @@ private fun TvUpdateHost(preferencesManager: PreferencesManager) {
 
     // Install ready
     if (complete != null) {
-        Dialog(onDismissRequest = { InAppUpdateManager.dismissUpdate(context) }) {
+        Dialog(onDismissRequest = { if (!mandatoryUpdate) InAppUpdateManager.dismissUpdate(context) }) {
             TvUpdateDialogSurface {
                 Text(
                     "Update Ready",
@@ -305,8 +315,10 @@ private fun TvUpdateHost(preferencesManager: PreferencesManager) {
                     ) {
                         Text("Install")
                     }
-                    OutlinedButton(onClick = { InAppUpdateManager.dismissUpdate(context) }) {
-                        Text("Later")
+                    if (!mandatoryUpdate) {
+                        OutlinedButton(onClick = { InAppUpdateManager.dismissUpdate(context) }) {
+                            Text("Later")
+                        }
                     }
                 }
             }

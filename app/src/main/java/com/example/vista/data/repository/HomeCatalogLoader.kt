@@ -21,6 +21,15 @@ import java.net.SocketTimeoutException
 import javax.inject.Inject
 import javax.inject.Singleton
 
+private fun List<MediaItem>.visibleCatalogItems(): List<MediaItem> = mapNotNull { item ->
+    when (item) {
+        is MediaItem.MovieItem -> item.takeIf { it.title.isNotBlank() }
+        is MediaItem.SeriesItem -> item.takeIf { it.title.isNotBlank() }
+        is MediaItem.ContinueWatchingItem -> item.takeIf { it.title.isNotBlank() }
+        else -> item
+    }
+}
+
 data class HomeCatalogLoad(
     val sections: List<HomeSection>,
     val refreshing: Boolean,
@@ -92,7 +101,9 @@ class HomeCatalogLoader(
     }
 
     private fun buildSections(rows: List<SavedCatalogRow>, saved: Set<CatalogSection>): List<HomeSection> {
-        val ordered = rows.sortedBy { it.section.ordinal }.map { it.toHomeSection(it.section in saved) }
+        val ordered = rows.sortedBy { it.section.ordinal }.map { row ->
+            row.toHomeSection(row.section in saved).copy(items = row.items.visibleCatalogItems())
+        }.filter { it.items.isNotEmpty() }
         val trending = ordered.firstOrNull { it.id == CatalogSection.TRENDING_MOVIES.id }
         val hero = trending?.copy(id = CatalogSection.FEATURED_ID, title = "Featured", type = HomeSectionType.FEATURED_CAROUSEL, items = trending.items.take(5))
         return listOfNotNull(hero) + ordered

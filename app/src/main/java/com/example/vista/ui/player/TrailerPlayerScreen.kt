@@ -78,17 +78,36 @@ fun TrailerPlayerScreen(
                                 isLoading = false
                             }
                         }
+
+                        override fun onCreateWindow(
+                            view: WebView?,
+                            isDialog: Boolean,
+                            isUserGesture: Boolean,
+                            resultMsg: android.os.Message?
+                        ): Boolean = false
                     }
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.mediaPlaybackRequiresUserGesture = false
+                    settings.javaScriptCanOpenWindowsAutomatically = false
+                    settings.setSupportMultipleWindows(false)
                     // The YouTube player needs neither local file nor content provider reads.
                     settings.allowContentAccess = false
                     settings.allowFileAccess = false
+                    @Suppress("DEPRECATION")
+                    settings.allowFileAccessFromFileURLs = false
+                    @Suppress("DEPRECATION")
+                    settings.allowUniversalAccessFromFileURLs = false
                     settings.setGeolocationEnabled(false)
                     // The embed page is https; refuse plaintext sub-resources as the app does elsewhere.
                     settings.mixedContentMode =
                         android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                    if (androidx.webkit.WebViewFeature.isFeatureSupported(
+                            androidx.webkit.WebViewFeature.SAFE_BROWSING_ENABLE
+                        )
+                    ) {
+                        androidx.webkit.WebSettingsCompat.setSafeBrowsingEnabled(settings, true)
+                    }
                     settings.setSupportZoom(false)
                     loadUrl(youtubeUrl)
                 }

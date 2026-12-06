@@ -64,6 +64,10 @@ object AdManager {
     }
 
     // ==================== Interstitial Ad ====================
+    // Parked until a dedicated interstitial unit is provisioned in AdMob. The app-open unit cannot
+    // serve interstitial requests (AdMob units are format-specific), so requesting one only wastes
+    // round trips and never fills. Flip this on once a real interstitial unit ID is set below.
+    private const val INTERSTITIALS_ENABLED = false
     private var interstitialAd: InterstitialAd? = null
     private const val INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-8968817915668565/8390544721"
 
@@ -100,6 +104,7 @@ object AdManager {
     }
 
     fun loadInterstitialAd(context: Context) {
+        if (!INTERSTITIALS_ENABLED) return
         if (isTv(context)) return
         if (interstitialAd != null) return
 
@@ -121,6 +126,7 @@ object AdManager {
     }
 
     fun showInterstitialAd(activity: Activity, onAdDismissed: () -> Unit = {}) {
+        if (!INTERSTITIALS_ENABLED) { onAdDismissed(); return }
         if (isTv(activity)) { onAdDismissed(); return }
         val currentTime = System.currentTimeMillis()
         val timeSinceLastAd = currentTime - lastShownTimestamp

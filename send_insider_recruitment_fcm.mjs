@@ -87,7 +87,7 @@ export function buildMessage({ wave = 1, audience = 'za', applyUrl = APPLY_URL }
     data: {
       title: copy.title,
       body,
-      category: 'promotions',
+      category: 'campaigns',
       check_update: 'false',
       announcement_id: copy.id,
       action_url: applyUrl,

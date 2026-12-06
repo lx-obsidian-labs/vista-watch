@@ -5,5 +5,15 @@
   "changelog": "FIXED: Clearer catalog errors and retry, with independent TVMaze fallback instead of empty successful results.\nIMPROVED: Earlier, all-frame targeted provider-ad cleanup on supported WebViews.\nTV: Consistent focus-driven scrolling, row focus restoration and more space around enlarged cards.\nPOLISH: Clearer loading and recovery screens, adaptive collection grids and failed-page retry.\nNEW: Optional Help shape Vista feedback poll in phone/tablet Home and Settings.\nPLAYBACK: Optional NexStream backup movie source after existing providers. Availability remains provider-dependent.\nLive TV and Sports are being planned; availability and timing are not confirmed.",
   "sha256": "1590E86FC074AE039A2154ADA6BDAC3DFC0A4B6E75DA69A51BAD325DFEDED1C0",
   "sizeBytes": 22583266,
+  "assets": {
+    "android": {
+      "sha256": "1590E86FC074AE039A2154ADA6BDAC3DFC0A4B6E75DA69A51BAD325DFEDED1C0",
+      "sizeBytes": 22583266
+    },
+    "tv": {
+      "sha256": "1590E86FC074AE039A2154ADA6BDAC3DFC0A4B6E75DA69A51BAD325DFEDED1C0",
+      "sizeBytes": 22583266
+    }
+  },
   "mandatory": false
 }

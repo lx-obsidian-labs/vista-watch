@@ -75,7 +75,7 @@ The publication commit contains only APKs, release docs, download-page changes, 
 
 ## 3. Deploy and verify AI separately
 
-See `backend/README.md` for the full contract and configuration. Root `.env` takes precedence over inherited environment variables so the saved project key is used. Deployment uploads the NVIDIA key as a Cloudflare **Worker secret**; Android receives responses, never the key.
+See `backend/README.md` for the full contract and configuration. Environment variables take precedence; `backend/.env.local` is loaded next, and the root `.env` is only a fallback for the optional movie source key. Deployment uploads the NVIDIA key as a Cloudflare **Worker secret**; Android receives responses, never the key.
 
 ```powershell
 node backend/deploy.mjs --provider-check --model=nvidia/nemotron-3.5-lightning-30b-a3b
@@ -85,16 +85,19 @@ node backend/smoke.mjs --require-nvidia
 
 The current model passed both an actual provider completion and authenticated Firebase → Cloudflare → NVIDIA checks. The smoke script verifies page actions, profile/app grounding and follow-up memory, and deletes its temporary Firebase identity. Workers AI provides fallback if NVIDIA fails.
 
-## 4. FCM announcements
+## 4. First-party analytics
 
-The existing `send_fcm_cli.mjs` uses Firebase CLI authentication for the `vista-cinema` project. A date-free coming-soon announcement was already accepted earlier. The release payload is now:
+`VistaAnalytics` sends only when a build has both `VISTA_ANALYTICS_BASE_URL` and `VISTA_ANALYTICS_KEY`, and only while Settings > Share diagnostics is enabled. The endpoint contract is documented in `ENDPOINT_INTEGRATION.md`: `POST /api/collect` accepts `{ event, label, v, ts_ms, guest, uuid }` with the shared `X-Vista-Analytics-Key` header. Events use a stable pseudonymous per-install UUID and a bounded in-memory queue; no names, emails, search terms or media URLs are included.
 
-- **Title:** `Vista Cinema 1.0.9 — Update required`
-- **Body:** `Your smarter NVIDIA-powered AI assistant is here. Open Vista, tap Install Update Now, then approve Install to get floating chat, hands-free voice and personalized help. A kids version is also in planning.`
+## 5. FCM announcements
+
+`send_fcm_cli.mjs` uses Firebase CLI authentication for the `vista-cinema` project. Its current payload is the 1.0.12 release-available announcement:
+
+- **Title:** `Vista Watch 1.0.12 is live — what’s new`
 - **Topic:** `vista_updates`
-- **Data:** `release_status=live`, `check_update=true`, `mandatory=true`, `kids_version=planned`.
+- **Data:** `category=updates`, `release_status=live`, `check_update=true`, `mandatory=false`, `version=1.0.12`.
 
-Send the release announcement only after verifying the public mandatory manifest and GitHub APK downloads. The past requested release date remains omitted. FCM prompts the user to open Vista; Android requires the user to approve installation. Do not rerun a broadcast as a deployment check.
+The script validates the live manifest, download URL, checksum and public guide before any send. FCM prompts the user to open Vista; Android still requires the user to approve installation. Do not rerun a broadcast as a deployment check.
 
 ```powershell
 firebase login:list
@@ -104,9 +107,9 @@ node send_fcm_cli.mjs
 node send_fcm_cli.mjs --send
 ```
 
-Before announcing a live release, update the script's wording and release-status/update-check fields to match the successfully published APK and manifest.
+Before announcing another live release, update the script's wording, version, manifest guard and release-status fields to match the successfully published APK and manifest. Use `category=updates` for actionable release notices and `category=campaigns` for optional LX Insider recruitment.
 
-## 5. Verify public release and device behavior
+## 6. Verify public release and device behavior
 
 - Fetch `https://lxobsidianportal.co.za/vista-version.json` and confirm the published version and APK URL.
 - Download the APK from that exact URL and verify it matches the signed build's checksum.
@@ -126,4 +129,4 @@ With Android Studio's active build cancelled:
 .\gradlew.bat --no-daemon --no-build-cache :app:clean :app:assembleDebug --console=plain
 ```
 
-This clean build passed in **7m 38s**, with **45 tasks executed**. See `gradle.properties.example` for the settings; the local `gradle.properties` contains credentials and remains ignored.
+This clean build passed in **7m 38s**, with **45 tasks executed**. See `gradle.properties.example` for the settings. Project `gradle.properties` holds only blank placeholders; supply real values through environment variables or a user-level Gradle properties file outside the repository.

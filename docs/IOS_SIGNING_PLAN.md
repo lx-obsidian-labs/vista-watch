@@ -58,7 +58,7 @@ Extend `.github/workflows/vista-ios.yml` with a separate signed release job:
 - Generate the Xcode project and set the confirmed team, signing identity and matching profile.
 - Build a fresh generic iPhoneOS Release archive with signing enabled instead of `CODE_SIGNING_ALLOWED=NO`.
 - Export for App Store Connect using export options supported by the runner's installed Xcode version.
-- Verify signature, entitlements, bundle ID, version/build and provisioning identity. Use a new build number, such as 19, for the first signed upload after the current unsigned build 18.
+- Verify signature, entitlements, bundle ID, version/build and provisioning identity. Use a new build number above the current unsigned build 19, such as 20, for the first signed upload.
 - Upload through a current supported Xcode/Apple transport or pinned maintained tooling, using the API key.
 - Await App Store Connect processing and report the actual build/processing status. A successful upload alone is not a TestFlight invitation.
 - Remove temporary profiles, API key files and the ephemeral keychain when the job finishes.

@@ -105,25 +105,29 @@ interface TmdbApiService {
     @GET("search/multi")
     suspend fun multiSearch(
         @Query("query") query: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("include_adult") includeAdult: Boolean = false
     ): TmdbResponse<TmdbMultiSearchResult>
     
     @GET("search/movie")
     suspend fun searchMovies(
         @Query("query") query: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("include_adult") includeAdult: Boolean = false
     ): TmdbResponse<TmdbMovie>
     
     @GET("search/tv")
     suspend fun searchTvShows(
         @Query("query") query: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("include_adult") includeAdult: Boolean = false
     ): TmdbResponse<TmdbTvShow>
 
     @GET("search/person")
     suspend fun searchPeople(
         @Query("query") query: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("include_adult") includeAdult: Boolean = false
     ): TmdbResponse<TmdbPersonSearchResult>
     
     // Genres
@@ -184,13 +188,15 @@ interface TmdbApiService {
     @GET("discover/movie")
     suspend fun discoverMovies(
         @Query("with_genres") genreId: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("include_adult") includeAdult: Boolean = false
     ): TmdbResponse<TmdbMovie>
 
     @GET("discover/tv")
     suspend fun discoverTvShows(
         @Query("with_genres") genreId: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("include_adult") includeAdult: Boolean = false
     ): TmdbResponse<TmdbTvShow>
 }
 

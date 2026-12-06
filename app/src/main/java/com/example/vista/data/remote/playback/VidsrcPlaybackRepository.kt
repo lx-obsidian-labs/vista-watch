@@ -105,6 +105,30 @@ class VidsrcPlaybackRepository @Inject constructor(
             } else {
                 "${EmbedOrigins.MULTIEMBED}/?video_id=$id&s=$season&e=$episode"
             }
+        },
+        Provider("SmashyStream") { ref, type, season, episode ->
+            val id = ref.tmdbId ?: ref.imdbId ?: return@Provider null
+            if (type == MediaType.MOVIE) {
+                "${EmbedOrigins.SMASHYSTREAM}/movie/$id"
+            } else {
+                "${EmbedOrigins.SMASHYSTREAM}/tv/$id/$season/$episode"
+            }
+        },
+        Provider("AutoEmbed") { ref, type, season, episode ->
+            val id = ref.tmdbId ?: return@Provider null
+            if (type == MediaType.MOVIE) {
+                "${EmbedOrigins.AUTOEMBED}/embed/movie/$id"
+            } else {
+                "${EmbedOrigins.AUTOEMBED}/embed/tv/$id/$season/$episode"
+            }
+        },
+        Provider("VidSrc.cc") { ref, type, season, episode ->
+            val id = ref.tmdbId ?: ref.imdbId ?: return@Provider null
+            if (type == MediaType.MOVIE) {
+                "${EmbedOrigins.VIDSRCCC}/v2/embed/movie/$id"
+            } else {
+                "${EmbedOrigins.VIDSRCCC}/v2/embed/tv/$id/$season/$episode"
+            }
         }
     )
 

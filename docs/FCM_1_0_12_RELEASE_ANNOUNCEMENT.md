@@ -14,6 +14,6 @@ Sent 17 November 2026 using `node send_fcm_cli.mjs --send`, after validation and
 
 The message covers playback/catalog recovery, TV navigation and sources, support reports, login recovery, avatars/artwork, installation instructions, the TV Menu/hold-OK shortcut, and the support QR. The live version manifest contains the expanded changelog and tips shown by the existing mobile/TV update dialogs.
 
-FCM acceptance is not a per-device delivery receipt. This is a `promotions` announcement with `check_update=true`; existing release-notification preferences and device notification permissions apply. The app stores accepted announcements in its in-app bell history. Users already on 1.0.12 can read the public guide; their updater does not display a same-version update dialog.
+FCM acceptance is not a per-device delivery receipt. This is an `updates` announcement with `check_update=true`; device notification permissions apply, and it is not suppressed by release-announcement preferences because it is an actionable release notice. The app stores accepted announcements in its in-app bell history. Users already on 1.0.12 can read the public guide; their updater does not display a same-version update dialog.
 
 Do not rerun the broadcast or the obsolete 1.0.12 coming-soon campaign as a test. Running `node send_fcm_cli.mjs` without `--send` validates only.

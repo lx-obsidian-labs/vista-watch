@@ -30,22 +30,31 @@ android {
             arg("room.schemaLocation", "$projectDir/schemas")
         }
 
-        // API Keys (from gradle.properties - see gradle.properties.example)
-        val tmdbApiKey: String = properties["TMDB_API_KEY"] as? String
-            ?: error("TMDB_API_KEY not found in gradle.properties. Copy gradle.properties.example to gradle.properties and fill in your keys.")
-        val tmdbAccessToken: String = properties["TMDB_ACCESS_TOKEN"] as? String
-            ?: error("TMDB_ACCESS_TOKEN not found in gradle.properties. Copy gradle.properties.example to gradle.properties and fill in your keys.")
-        val watchmodeApiKey: String = properties["WATCHMODE_API_KEY"] as? String
-            ?: error("WATCHMODE_API_KEY not found in gradle.properties. Copy gradle.properties.example to gradle.properties and fill in your keys.")
+        // API keys come from Gradle properties, environment variables, or local .env configuration.
+        val envFile = file(".env").takeIf { it.exists() }
+            ?: file("app/.env").takeIf { it.exists() }
+            ?: rootProject.file(".env").takeIf { it.exists() }
+            ?: rootProject.file("app/.env").takeIf { it.exists() }
+        val localPropsFile = rootProject.file("local.properties").takeIf { it.exists() }
 
-        // Optional NexStream movie fallback. Explicit Gradle/environment values override .env.
-        val backupEnvFile = rootProject.file(".env")
         val backupEnv = Properties().apply {
-            if (backupEnvFile.exists()) backupEnvFile.inputStream().use { load(it) }
+            localPropsFile?.inputStream()?.use { load(it) }
+            envFile?.inputStream()?.use { load(it) }
         }
-        val backupMoviesApiKey = providers.gradleProperty("BACKUP_MOVIES_API_KEY").orNull
-            ?: providers.environmentVariable("BACKUP_MOVIES_API_KEY").orNull
-            ?: backupEnv.getProperty("BACKUP_MOVIES_API_KEY", "")
+
+        fun configValue(name: String): String {
+            val fromGradle = providers.gradleProperty(name).orNull?.trim()
+            if (!fromGradle.isNullOrEmpty()) return fromGradle
+            val fromEnv = providers.environmentVariable(name).orNull?.trim()
+            if (!fromEnv.isNullOrEmpty()) return fromEnv
+            return backupEnv.getProperty(name, "").trim()
+        }
+
+        val tmdbApiKey: String = configValue("TMDB_API_KEY").trim().removeSurrounding("\"").removeSurrounding("'")
+        val tmdbAccessToken: String = configValue("TMDB_ACCESS_TOKEN").trim().removeSurrounding("\"").removeSurrounding("'")
+        val watchmodeApiKey: String = configValue("WATCHMODE_API_KEY").trim().removeSurrounding("\"").removeSurrounding("'")
+
+        val backupMoviesApiKey = configValue("BACKUP_MOVIES_API_KEY")
         val escapedBackupKey = backupMoviesApiKey.trim().removeSurrounding("\"")
             .removeSurrounding("'").replace("\\", "\\\\").replace("\"", "\\\"")
         buildConfigField("String", "BACKUP_MOVIES_API_KEY", "\"$escapedBackupKey\"")

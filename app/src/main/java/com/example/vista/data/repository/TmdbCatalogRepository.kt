@@ -14,6 +14,15 @@ import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 import javax.inject.Singleton
 
+private fun List<MediaItem>.visibleCatalogItems(): List<MediaItem> = mapNotNull { item ->
+    when (item) {
+        is MediaItem.MovieItem -> item.takeIf { it.title.isNotBlank() }
+        is MediaItem.SeriesItem -> item.takeIf { it.title.isNotBlank() }
+        is MediaItem.ContinueWatchingItem -> item.takeIf { it.title.isNotBlank() }
+        else -> item
+    }
+}
+
 @Singleton
 class TmdbCatalogRepository @Inject constructor(
     private val apiService: TmdbApiService,
@@ -81,23 +90,23 @@ class TmdbCatalogRepository @Inject constructor(
         return try {
             val items: List<MediaItem> = when (section) {
                 CatalogSection.TRENDING_MOVIES ->
-                    apiService.getTrendingMovies(page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.getTrendingMovies(page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
 
                 CatalogSection.TRENDING_SERIES ->
-                    apiService.getTrendingTvShows(page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.getTrendingTvShows(page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
 
                 CatalogSection.TVMAZE_TRENDING -> if (page == 1) {
                     tvmazeRepository.searchSeries("trending").map { it.toMediaItem() }
                 } else emptyList()
 
                 CatalogSection.NEW_RELEASES ->
-                    apiService.getUpcomingMovies(page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.getUpcomingMovies(page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
 
                 // Blend TVMaze hits into the popular series row
                 CatalogSection.POPULAR_SERIES -> {
                     var tmdbFailure: Exception? = null
                     val tmdb = try {
-                        apiService.getPopularTvShows(page).results?.map { it.toMediaItem() }.orEmpty()
+                        apiService.getPopularTvShows(page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
                     } catch (e: CancellationException) { throw e }
                     catch (e: Exception) { tmdbFailure = e; emptyList() }
                     val tvmaze = if (page == 1) {
@@ -108,33 +117,33 @@ class TmdbCatalogRepository @Inject constructor(
                 }
 
                 CatalogSection.POPULAR_MOVIES -> if (page == 1) {
-                    getPopularMovies(1).map { it.toMediaItem() }
+                    getPopularMovies(1).mapNotNull { it.toMediaItem() }
                 } else {
-                    apiService.getPopularMovies(page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.getPopularMovies(page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
                 }
 
                 CatalogSection.TOP_RATED_MOVIES ->
-                    apiService.getTopRatedMovies(page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.getTopRatedMovies(page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
 
                 // Genre ids come from TMDB: 28 action, 35 comedy, 27 horror, 16 animation, 18 drama.
                 // Movie and series genres are requested from their own endpoints so a row never
                 // silently mixes both types under one label.
                 CatalogSection.ACTION ->
-                    apiService.discoverMovies("28", page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.discoverMovies("28", page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
 
                 CatalogSection.COMEDY ->
-                    apiService.discoverMovies("35", page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.discoverMovies("35", page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
 
                 CatalogSection.HORROR ->
-                    apiService.discoverMovies("27", page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.discoverMovies("27", page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
 
                 CatalogSection.ANIMATION ->
-                    apiService.discoverMovies("16", page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.discoverMovies("16", page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
 
                 CatalogSection.DRAMA_SERIES ->
-                    apiService.discoverTvShows("18", page).results?.map { it.toMediaItem() }.orEmpty()
+                    apiService.discoverTvShows("18", page).results?.mapNotNull { it.toMediaItem() }.orEmpty()
             }
-            items.dedupeTitles().take(20)
+            items.visibleCatalogItems().take(20)
         } catch (e: CancellationException) { throw e }
         catch (e: Exception) {
             Log.e("TmdbCatalog", "Section ${section.id} failed: ${e.javaClass.simpleName}" +

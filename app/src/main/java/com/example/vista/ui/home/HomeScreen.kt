@@ -1293,7 +1293,7 @@ private fun SectionWithSeeAll(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 16.dp)
+            .padding(top = 22.dp)
     ) {
         Row(
             modifier = Modifier
@@ -1302,16 +1302,34 @@ private fun SectionWithSeeAll(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(title, style = MaterialTheme.typography.titleMedium, color = PrimaryText, fontWeight = FontWeight.Bold)
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium,
+                color = PrimaryText,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f)
+            )
             Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 trailing?.invoke()
-                Text("See All", style = MaterialTheme.typography.labelLarge, color = Accent, modifier = Modifier.clickable(onClick = onSeeAllClick))
+                Surface(
+                    color = Accent.copy(alpha = 0.12f),
+                    shape = RoundedCornerShape(50),
+                    modifier = Modifier.clickable(onClick = onSeeAllClick)
+                ) {
+                    Text(
+                        "See All",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Accent,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
             }
         }
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(14.dp))
         content()
     }
 }

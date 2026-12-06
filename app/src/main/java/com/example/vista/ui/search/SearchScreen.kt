@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -321,7 +322,7 @@ fun SearchScreen(
                                         )
                                         Text(search, color = PrimaryText, style = MaterialTheme.typography.bodyLarge)
                                         Spacer(modifier = Modifier.weight(1f))
-                                        Icon(Icons.Outlined.TrendingUp, null, tint = MutedText, modifier = Modifier.size(16.dp))
+                                        Icon(Icons.AutoMirrored.Outlined.TrendingUp, null, tint = MutedText, modifier = Modifier.size(16.dp))
                                     }
                                 }
                             }

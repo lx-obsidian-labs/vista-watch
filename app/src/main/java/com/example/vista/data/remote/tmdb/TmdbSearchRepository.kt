@@ -55,13 +55,13 @@ class TmdbSearchRepository @Inject constructor(
                 
                 results.forEach { res ->
                     when (res.mediaType) {
-                        "movie" -> res.title?.let { moviesList.add(res.toDomainMovie()) }
-                        "tv" -> res.name?.let { seriesList.add(res.toDomainSeries()) }
-                        "person" -> res.name?.let { peopleList.add(res.toDomainPerson()) }
+                        "movie" -> if (!res.title.isNullOrBlank()) moviesList.add(res.toDomainMovie())
+                        "tv" -> if (!res.name.isNullOrBlank()) seriesList.add(res.toDomainSeries())
+                        "person" -> if (!res.name.isNullOrBlank()) peopleList.add(res.toDomainPerson())
                     }
                 }
                 
-                val localOnly = localMovies.await().filterNot { local ->
+                val localOnly = localMovies.await().filter { it.posterUrl?.isNotBlank() == true && it.title.isNotBlank() }.filterNot { local ->
                     moviesList.any { sameTitle(it.title, it.releaseYear, local.title, local.releaseYear) }
                 }
                 
@@ -105,8 +105,12 @@ class TmdbSearchRepository @Inject constructor(
             val movieResponse = movieResults.await()
             val tvResponse = tvResults.await()
             val peopleResponse = peopleResults.await()
-            val tmdbMovies = movieResponse?.results?.map { it.toDomainMovie() }.orEmpty()
-            val tmdbSeries = tvResponse?.results?.map { it.toDomainSeries() }.orEmpty()
+            val tmdbMovies = movieResponse?.results?.map { it.toDomainMovie() }
+                ?.filter { it.title.isNotBlank() }
+                .orEmpty()
+            val tmdbSeries = tvResponse?.results?.map { it.toDomainSeries() }
+                ?.filter { it.title.isNotBlank() }
+                .orEmpty()
             val people = peopleResponse?.results?.map { it.toDomainPerson() }.orEmpty()
             if (movieResponse == null && tvResponse == null && peopleResponse == null && localMovies.await().isEmpty()) {
                 throw IOException("Couldn't reach search. Check your connection and try again.")
@@ -114,9 +118,11 @@ class TmdbSearchRepository @Inject constructor(
 
             // The local catalogue is a fallback: a title TMDB already found is dropped from it, and
             // the two are matched on title because they share no id space.
-            val localOnly = localMovies.await().filterNot { local ->
-                tmdbMovies.any { sameTitle(it.title, it.releaseYear, local.title, local.releaseYear) }
-            }
+            val localOnly = localMovies.await()
+                .filter { it.title.isNotBlank() }
+                .filterNot { local ->
+                    tmdbMovies.any { sameTitle(it.title, it.releaseYear, local.title, local.releaseYear) }
+                }
 
             val movies = applyFilters(tmdbMovies + localOnly, filters, { it.title }, { it.releaseYear }, { it.rating })
             val series = applyFilters(tmdbSeries, filters, { it.title }, { it.firstAirYear }, { it.rating })

@@ -9,7 +9,7 @@ test('every wave is compliant, shows the apply address and fits the FCM payload'
   for (const wave of [1, 2, 3]) {
     const message = buildMessage({ wave, audience: 'za' });
     assert.equal(message.topic, AUDIENCES.za);
-    assert.equal(message.data.category, 'promotions');
+    assert.equal(message.data.category, 'campaigns');
     assert.equal(message.data.check_update, 'false');
     assert.equal(message.data.action_url, APPLY_URL);
     assert.equal(message.data.announcement_id, WAVES[wave].id);

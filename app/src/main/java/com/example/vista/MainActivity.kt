@@ -377,11 +377,15 @@ fun VistaWatchApp(
     var showUpdateDialog by remember { mutableStateOf(false) }
     var showDownloadingDialog by remember { mutableStateOf(false) }
     var showInstallDialog by remember { mutableStateOf(false) }
+    var mandatoryUpdate by remember { mutableStateOf(false) }
     var failedMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(updateState) {
         when (updateState) {
-            is UpdateState.UpdateAvailable -> showUpdateDialog = true
+            is UpdateState.UpdateAvailable -> {
+                mandatoryUpdate = (updateState as UpdateState.UpdateAvailable).mandatory
+                showUpdateDialog = true
+            }
             is UpdateState.Downloading -> {
                 showUpdateDialog = false
                 showDownloadingDialog = true
@@ -501,7 +505,9 @@ fun VistaWatchApp(
                 Button(
                     onClick = {
                         showUpdateDialog = false
-                        update?.let { InAppUpdateManager.downloadUpdate(activity, it.downloadUrl) }
+                        update?.let {
+                            InAppUpdateManager.downloadUpdate(activity, it.downloadUrl, it.sha256, it.sizeBytes)
+                        }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Accent),
                     shape = RoundedCornerShape(12.dp),
@@ -579,7 +585,7 @@ fun VistaWatchApp(
         val completedFile = (updateState as? UpdateState.DownloadComplete)?.file
         val canInstall = remember { InAppUpdateManager.hasInstallPermission(activity) }
         AlertDialog(
-            onDismissRequest = { showInstallDialog = false },
+            onDismissRequest = { if (!mandatoryUpdate) showInstallDialog = false },
             containerColor = CardSurface,
             shape = RoundedCornerShape(20.dp),
             icon = {
@@ -635,8 +641,10 @@ fun VistaWatchApp(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showInstallDialog = false }) {
-                    Text("Later", color = MutedText)
+                if (!mandatoryUpdate) {
+                    TextButton(onClick = { showInstallDialog = false }) {
+                        Text("Later", color = MutedText)
+                    }
                 }
             }
         )

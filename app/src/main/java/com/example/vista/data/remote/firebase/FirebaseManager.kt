@@ -39,15 +39,7 @@ class FirebaseManager @Inject constructor(
     suspend fun createUserWithEmail(email: String, password: String): Result<Unit> {
         return try {
             val result = auth.createUserWithEmailAndPassword(email, password).await()
-            result.user?.let { user ->
-                logEvent(
-                    "account_created",
-                    bundleOf(
-                        "method" to "email",
-                        "user_id" to user.uid
-                    )
-                )
-            }
+            logEvent("account_created", bundleOf("method" to "email"))
             logInAnalytics("email_sign_up")
             Result.success(Unit)
         } catch (e: CancellationException) { throw e }
@@ -60,7 +52,7 @@ class FirebaseManager @Inject constructor(
     suspend fun sendPasswordReset(email: String): Result<Unit> {
         return try {
             auth.sendPasswordResetEmail(email).await()
-            logEvent("password_reset_requested", bundleOf("email" to email))
+            logEvent("password_reset_requested", bundleOf("method" to "email"))
             Result.success(Unit)
         } catch (e: CancellationException) { throw e }
         catch (e: Exception) {

@@ -602,8 +602,18 @@ fun PlayerScreen(
                                     allowFileAccess = false
                                     allowContentAccess = false
                                     @Suppress("DEPRECATION")
+                                    allowFileAccessFromFileURLs = false
+                                    @Suppress("DEPRECATION")
+                                    allowUniversalAccessFromFileURLs = false
+                                    @Suppress("DEPRECATION")
                                     databaseEnabled = false
                                     setGeolocationEnabled(false)
+                                    if (androidx.webkit.WebViewFeature.isFeatureSupported(
+                                            androidx.webkit.WebViewFeature.SAFE_BROWSING_ENABLE
+                                        )
+                                    ) {
+                                        androidx.webkit.WebSettingsCompat.setSafeBrowsingEnabled(this, true)
+                                    }
                                     userAgentString = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36"
                                 }
                                 // Provider download/app-install ads never launch an external downloader/browser.

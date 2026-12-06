@@ -5,7 +5,7 @@ Browse and search movies and series, read cast and "where to watch" info, build 
 and stream titles through multiple embed sources. Ships with in-app updates delivered from its
 own website.
 
-**Public release:** Android 1.0.11 (versionCode 18), published 15 November 2026 as an optional update. The signed APK is stored in GitHub; Cloudflare Pages serves the website, release information and redirect-only CDN download routes. Release assembly/lint, 36 focused JVM tests, website CI and all four public download hashes passed. A native iOS arm64 device archive and unsigned IPA are also hosted; Apple signing/provisioning is still required for iPhone installation. Device coverage and iOS parity gaps are disclosed in [`docs/PUBLIC_RELEASE_1_0_11.md`](docs/PUBLIC_RELEASE_1_0_11.md). Android min SDK 24 (Android 7.0+), target SDK 35. Native iOS: 17+.
+**Public release:** Android 1.0.12 (versionCode 19), published 17 November 2026 as an optional update; see [`CHANGELOG.md`](CHANGELOG.md). The signed APK is stored in GitHub; Cloudflare Pages serves the website, release information and redirect-only CDN download routes. A native iOS arm64 device archive and unsigned IPA are also hosted; Apple signing/provisioning is still required for iPhone installation. Device coverage and earlier-release limitations are disclosed in [`docs/PUBLIC_RELEASE_1_0_11.md`](docs/PUBLIC_RELEASE_1_0_11.md). Android min SDK 24 (Android 7.0+), target SDK 35. Native iOS: 17+.
 
 **Website / APK repository:** [lx-obsidian-labs/lx-obsidian-portal](https://github.com/lx-obsidian-labs/lx-obsidian-portal), branch `master`. Public downloads: [Vista Cinema](https://lxobsidianportal.co.za/vista.html). See `DEPLOYMENT.md` for the verified publishing destinations and current release status.
 

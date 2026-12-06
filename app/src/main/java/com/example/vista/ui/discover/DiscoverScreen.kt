@@ -157,7 +157,7 @@ fun DiscoverScreen(
                     else -> {
                         LazyVerticalGrid(
                             state = lazyGridState,
-                            columns = GridCells.Fixed(3),
+                            columns = GridCells.Adaptive(108.dp),
                             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp, top = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(16.dp),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -235,6 +235,12 @@ private fun DiscoverHeader(
             fontWeight = FontWeight.Black,
             letterSpacing = (-0.5).sp
         )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = "Browse by mood, genre and what's trending",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MutedText
+        )
         
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -291,7 +297,7 @@ private fun DiscoverLoadingFooter(isLoading: Boolean) {
 @Composable
 private fun DiscoverLoadingGrid() {
     LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
+        columns = GridCells.Adaptive(108.dp),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)

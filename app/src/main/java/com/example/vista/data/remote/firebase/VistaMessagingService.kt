@@ -61,10 +61,13 @@ class VistaMessagingService : FirebaseMessagingService() {
             val category = data["category"] ?: CATEGORY_UPDATES
             val isUpdate = category == CATEGORY_UPDATES
 
-            // Non-update categories (promotions, recommendations, features) strictly obey Settings > Notifications toggle.
+            // Non-update categories strictly obey Settings > Notifications. Only release-feature
+            // promotions additionally require the release toggle; campaigns must not be silently
+            // gated by a switch the viewer believes is about app release news.
             if (!isUpdate) {
                 val settings = runCatching { preferencesManager.settings.first() }.getOrNull() ?: return@launch
-                if (!settings.notificationsEnabled || (category == CATEGORY_PROMOTIONS && !settings.notificationReleases)) return@launch
+                if (!settings.notificationsEnabled) return@launch
+                if (category == CATEGORY_PROMOTIONS && !settings.notificationReleases) return@launch
             }
 
             val title = com.example.vista.util.VistaBrand.normalize(data["title"] ?: remoteMessage.notification?.title ?: com.example.vista.util.VistaBrand.NAME)
@@ -143,6 +146,7 @@ class VistaMessagingService : FirebaseMessagingService() {
         const val CHANNEL_ID_PROMOTIONS = "vista_promotions"
         const val CATEGORY_UPDATES = "updates"
         const val CATEGORY_PROMOTIONS = "promotions"
+        const val CATEGORY_CAMPAIGNS = "campaigns"
         const val EXTRA_CHECK_UPDATE = "check_update"
         const val EXTRA_FROM_NOTIFICATION = "from_notification"
     }

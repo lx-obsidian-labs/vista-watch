@@ -18,7 +18,7 @@ class HomeCatalogLoaderTest {
     private val now = 2_000_000_000_000L
     private val repository = mockk<CatalogRepository>()
     private val store = mockk<CatalogSnapshotStore>()
-    private val savedMovie = MediaItem.MovieItem("42", "Saved", null, 7.0, 2024, null, null)
+    private val savedMovie = MediaItem.MovieItem("42", "Saved", "https://image.tmdb.org/t/p/w500/test.jpg", 7.0, 2024, null, null)
     private val oldRow = SavedCatalogRow(CatalogSection.TRENDING_MOVIES, now - 5000, listOf(savedMovie))
 
     private fun loader(): HomeCatalogLoader {

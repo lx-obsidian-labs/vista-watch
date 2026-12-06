@@ -38,11 +38,19 @@ object NetworkModule {
     @Singleton
     fun provideAuthInterceptor(): Interceptor {
         return Interceptor { chain ->
-            val request = chain.request().newBuilder()
-                .addHeader("Authorization", "Bearer ${BuildConfig.TMDB_ACCESS_TOKEN}")
+            val original = chain.request()
+            val builder = original.newBuilder()
                 .addHeader("accept", "application/json")
-                .build()
-            chain.proceed(request)
+            val token = BuildConfig.TMDB_ACCESS_TOKEN.trim()
+            val apiKey = BuildConfig.TMDB_API_KEY.trim()
+            if (token.isNotEmpty()) {
+                builder.addHeader("Authorization", "Bearer $token")
+            } else if (apiKey.isNotEmpty() && original.url.host == "api.themoviedb.org" &&
+                original.url.queryParameter("api_key") == null
+            ) {
+                builder.url(original.url.newBuilder().addQueryParameter("api_key", apiKey).build())
+            }
+            chain.proceed(builder.build())
         }
     }
 
@@ -80,6 +88,9 @@ object NetworkModule {
         redactHeader("X-Api-Key")
         redactHeader("Cookie")
         redactHeader("Set-Cookie")
+        redactHeader("apikey")
+        redactHeader("api_key")
+        redactHeader("token")
     }
 
     /** Shared, auth-free client used by all non-TMDB APIs to avoid duplicate pools/threads. */

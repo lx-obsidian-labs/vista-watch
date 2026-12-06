@@ -1,10 +1,10 @@
-# Copy this file to gradle.properties and fill in your API keys.
-# gradle.properties is in .gitignore and will NOT be committed.
-#
-# Alternatively, add these properties to your USER-LEVEL gradle.properties:
+# Never commit API keys. Use environment variables in CI, or a user-level
+# gradle.properties that stays outside this repository:
 #   - Windows: %USERPROFILE%\.gradle\gradle.properties
 #   - macOS:   ~/.gradle/gradle.properties
 #   - Linux:   ~/.gradle/gradle.properties
+# Project gradle.properties contains blank placeholders only; values are resolved
+# from Gradle properties first, then environment variables of the same name.
 
 # TMDB (The Movie Database) API
 # Get keys at https://www.themoviedb.org/settings/api

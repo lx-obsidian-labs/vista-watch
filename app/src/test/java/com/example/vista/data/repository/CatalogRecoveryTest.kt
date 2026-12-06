@@ -21,11 +21,11 @@ import retrofit2.Response
 import java.net.UnknownHostException
 
 class CatalogRecoveryTest {
-    private val tmdb = mockk<TmdbApiService>()
-    private val tvmazeApi = mockk<TvmazeApiService>()
-    private val tvmaze = mockk<TvmazeCatalogRepository>()
-    private val extras = mockk<ShoofaflamRepository>()
-    private val repository = TmdbCatalogRepository(tmdb, extras, tvmaze, tvmazeApi, mockk())
+    private val tmdb = mockk<TmdbApiService>(relaxed = true)
+    private val tvmazeApi = mockk<TvmazeApiService>(relaxed = true)
+    private val tvmaze = mockk<TvmazeCatalogRepository>(relaxed = true)
+    private val extras = mockk<ShoofaflamRepository>(relaxed = true)
+    private val repository = TmdbCatalogRepository(tmdb, extras, tvmaze, tvmazeApi, mockk(relaxed = true))
 
     @Before fun stubLog() {
         mockkStatic(Log::class)
@@ -45,7 +45,7 @@ class CatalogRecoveryTest {
     }
 
     @Test fun `one failed section does not remove healthy movie rows`() = runTest {
-        coEvery { tmdb.getTrendingMovies(any()) } returns TmdbResponse(1, listOf(TmdbMovie(597, "Titanic")))
+        coEvery { tmdb.getTrendingMovies(any()) } returns TmdbResponse(1, listOf(TmdbMovie(597, "Titanic", posterPath = "/titanic.jpg")))
         val sections = repository.getHomeSections()
         assertEquals("597", sections.first { it.id == CatalogSection.TRENDING_MOVIES.id }.items.single().id)
     }
@@ -53,7 +53,7 @@ class CatalogRecoveryTest {
     @Test fun `TVMaze series survive TMDB failure`() = runTest {
         coEvery { tmdb.getPopularTvShows(any()) } throws UnknownHostException()
         coEvery { tvmaze.searchSeries(any()) } returns listOf(Series(
-            "tvmaze_42", "Example", "", null, null, 2020, null, null, null,
+            "tvmaze_42", "Example", "", "https://image.tmdb.org/t/p/w500/test.jpg", null, 2020, null, null, null,
             emptyList(), emptyList(), emptyList(), 1, 1, null, null
         ))
         assertEquals("tvmaze_42", repository.getSection(CatalogSection.POPULAR_SERIES, 1).single().id)

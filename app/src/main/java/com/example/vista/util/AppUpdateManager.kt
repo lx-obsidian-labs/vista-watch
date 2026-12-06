@@ -21,19 +21,23 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
+import java.io.FileInputStream
+import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
 sealed class UpdateState {
     data object Idle : UpdateState()
     data object Checking : UpdateState()
     data class Downloading(val progress: Int = 0) : UpdateState()
-    data class UpdateAvailable(
-        val latestVersion: String,
-        val latestVersionCode: Int,
-        val downloadUrl: String,
-        val changelog: String,
-        val mandatory: Boolean = false
-    ) : UpdateState()
+        data class UpdateAvailable(
+            val latestVersion: String,
+            val latestVersionCode: Int,
+            val downloadUrl: String,
+            val changelog: String,
+            val sha256: String,
+            val sizeBytes: Long,
+            val mandatory: Boolean = false
+        ) : UpdateState()
     data class DownloadComplete(val file: File) : UpdateState()
     data class Failed(val message: String) : UpdateState()
 }
@@ -53,11 +57,13 @@ object InAppUpdateManager {
     private const val PREFS_NAME = "vista_update_prefs"
     private const val KEY_DISMISSED_CODE = "dismissed_version_code"
     private const val TEN_MINUTES_MS = 10L * 60 * 1000
+    private val SHA256_REGEX = Regex("^[a-fA-F0-9]{64}$")
 
     private val _updateState = MutableStateFlow<UpdateState>(UpdateState.Idle)
     val updateState: StateFlow<UpdateState> = _updateState.asStateFlow()
 
     private var lastAvailableVersionCode = 0
+    private var mandatoryAvailable = false
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
@@ -117,22 +123,38 @@ object InAppUpdateManager {
                     val changelog = json.optString("changelog", "")
                     val mandatory = json.optBoolean("mandatory", false)
 
+                    val platform = if (DeviceDetector.detectDeviceType(context) == DeviceType.TV) "tv" else "android"
+                    val assets = json.optJSONObject("assets")
+                    val asset = assets?.optJSONObject(platform) ?: assets?.optJSONObject("android")
+                    val expectedSha256 = asset?.optString("sha256", "")?.takeIf { it.isNotBlank() }
+                        ?: json.optString("sha256", "")
+                    val expectedSizeBytes = if (asset?.has("sizeBytes") == true) {
+                        asset.optLong("sizeBytes", 0L)
+                    } else {
+                        json.optLong("sizeBytes", 0L)
+                    }
+
                     // Don't nag about a version the user already dismissed
                     val dismissed = getDismissedCode(context)
                     val shouldPrompt = latestVersionCode > dismissed
+                    val hasIntegrity = SHA256_REGEX.matches(expectedSha256) && expectedSizeBytes > 0L
 
-                    val result = if (shouldPrompt &&
+                    val result = if (shouldPrompt && hasIntegrity &&
                         latestVersionCode > currentVersionCode && downloadUrl.isNotEmpty()
                     ) {
                         lastAvailableVersionCode = latestVersionCode
+                        mandatoryAvailable = mandatory
                         UpdateState.UpdateAvailable(
                             latestVersion = latestVersionName,
                             latestVersionCode = latestVersionCode,
                             downloadUrl = downloadUrl,
                             changelog = changelog,
+                            sha256 = expectedSha256,
+                            sizeBytes = expectedSizeBytes,
                             mandatory = mandatory
                         )
                     } else {
+                        mandatoryAvailable = false
                         UpdateState.Idle
                     }
                     withContext(Dispatchers.Main) { _updateState.value = result }
@@ -143,8 +165,12 @@ object InAppUpdateManager {
         }
     }
 
-    /** Downloads the latest APK via [DownloadManager], reporting progress. */
-    fun downloadUpdate(context: Context, downloadUrl: String) {
+    /** Downloads the latest APK via [DownloadManager], verifying integrity before install. */
+    fun downloadUpdate(context: Context, downloadUrl: String, expectedSha256: String, expectedSizeBytes: Long) {
+        if (!SHA256_REGEX.matches(expectedSha256) || expectedSizeBytes <= 0L) {
+            _updateState.value = UpdateState.Failed("Update manifest is missing integrity details")
+            return
+        }
         val uri = runCatching { Uri.parse(downloadUrl) }.getOrNull()
         val expectedHost = Uri.parse(BASE_URL).host
         if (uri?.scheme != "https" || uri.host != expectedHost) {
@@ -191,8 +217,17 @@ object InAppUpdateManager {
                         when (status) {
                             DownloadManager.STATUS_SUCCESSFUL -> {
                                 downloading = false
+                                val verified = runCatching { sha256AndSize(targetFile) }.getOrNull()
+                                val integrityOk = verified != null &&
+                                    verified.first.equals(expectedSha256, ignoreCase = true) &&
+                                    verified.second == expectedSizeBytes
                                 withContext(Dispatchers.Main) {
-                                    _updateState.value = UpdateState.DownloadComplete(targetFile)
+                                    _updateState.value = if (integrityOk) {
+                                        UpdateState.DownloadComplete(targetFile)
+                                    } else {
+                                        targetFile.delete()
+                                        UpdateState.Failed("Downloaded update failed integrity verification")
+                                    }
                                 }
                             }
                             DownloadManager.STATUS_FAILED -> {
@@ -203,10 +238,10 @@ object InAppUpdateManager {
                             }
                             // STATUS_RUNNING / STATUS_PENDING
                             else -> {
-                                val received = cursor.getInt(
+                                val received = cursor.getLong(
                                     cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
                                 )
-                                val total = cursor.getInt(
+                                val total = cursor.getLong(
                                     cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
                                 )
                                 val progress = if (total > 0) (received * 100 / total).toInt().coerceIn(0, 99) else 0
@@ -288,13 +323,30 @@ object InAppUpdateManager {
     }
 
     fun dismissUpdate(context: Context) {
+        if (mandatoryAvailable) return
         if (lastAvailableVersionCode > 0) {
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
                 .putInt(KEY_DISMISSED_CODE, lastAvailableVersionCode)
                 .apply()
         }
+        mandatoryAvailable = false
         _updateState.value = UpdateState.Idle
+    }
+
+    private fun sha256AndSize(file: File): Pair<String, Long> {
+        val digest = MessageDigest.getInstance("SHA-256")
+        var total = 0L
+        FileInputStream(file).use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read <= 0) break
+                digest.update(buffer, 0, read)
+                total += read.toLong()
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) } to total
     }
 
     private fun getDismissedCode(context: Context): Int {

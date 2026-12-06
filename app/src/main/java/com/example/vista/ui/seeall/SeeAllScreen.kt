@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.vista.domain.model.MediaItem
 import com.example.vista.domain.model.watchlistKey
+import com.example.vista.ui.components.AdBanner
 import com.example.vista.ui.components.MediaCard
 import com.example.vista.navigation.Screen
 import com.example.vista.ui.theme.*
@@ -109,6 +110,11 @@ fun SeeAllScreen(
                                 if (route.isNotEmpty()) navController.navigate(route)
                             }
                         )
+                    }
+                    if (uiState.items.isNotEmpty()) {
+                        item(span = { GridItemSpan(maxLineSpan) }) {
+                            AdBanner(modifier = Modifier.padding(top = 16.dp))
+                        }
                     }
                     if (uiState.error != null) {
                         item(span = { GridItemSpan(maxLineSpan) }) {

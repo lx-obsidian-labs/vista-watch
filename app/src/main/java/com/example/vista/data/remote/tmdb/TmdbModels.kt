@@ -41,39 +41,44 @@ data class TmdbMovie(
     @SerializedName("release_date") val releaseDate: String? = null,
     @SerializedName("vote_average") val voteAverage: Double? = 0.0,
     @SerializedName("vote_count") val voteCount: Int? = 0,
-    @SerializedName("genre_ids") val genreIds: List<Int> = emptyList()
+    @SerializedName("genre_ids") val genreIds: List<Int> = emptyList(),
+    val adult: Boolean = false
 ) {
     fun toDomainMovie(): com.example.vista.domain.model.Movie {
         return com.example.vista.domain.model.Movie(
             id = id.toString(),
-            title = title ?: "Unknown",
-            overview = overview ?: "",
+            title = title?.trim().orEmpty().ifBlank { "Unknown" },
+            overview = overview?.trim().orEmpty(),
             posterUrl = TmdbImageUtils.posterUrl(posterPath),
             backdropUrl = TmdbImageUtils.backdropUrl(backdropPath),
-            releaseYear = releaseDate?.takeIf { it.isNotEmpty() && it.length >= 4 }?.let {
+            releaseYear = releaseDate?.takeIf { it.length >= 4 }?.let {
                 try { it.substring(0, 4).toIntOrNull() } catch (_: Exception) { null }
             },
             runtimeMinutes = null,
             rating = voteAverage ?: 0.0,
             voteCount = voteCount ?: 0,
-            genres = emptyList(), // Will be populated in detail endpoint
-            cast = emptyList(), // Will be populated in detail endpoint
+            genres = emptyList(),
+            cast = emptyList(),
             director = null,
-            ageRating = null
+            ageRating = null,
+            isAdult = adult
         )
     }
     
-    fun toMediaItem(): com.example.vista.domain.model.MediaItem.MovieItem {
+    fun toMediaItem(): com.example.vista.domain.model.MediaItem.MovieItem? {
+        val safeTitle = title?.trim().orEmpty()
+        if (safeTitle.isBlank()) return null
         return com.example.vista.domain.model.MediaItem.MovieItem(
             id = id.toString(),
-            title = title ?: "Unknown",
+            title = safeTitle,
             posterUrl = TmdbImageUtils.posterUrl(posterPath),
             rating = voteAverage ?: 0.0,
-            year = releaseDate?.takeIf { it.isNotEmpty() && it.length >= 4 }?.let {
+            year = releaseDate?.takeIf { it.length >= 4 }?.let {
                 try { it.substring(0, 4).toIntOrNull() } catch (_: Exception) { null }
             },
             duration = null,
-            backdropUrl = TmdbImageUtils.backdropUrl(backdropPath)
+            backdropUrl = TmdbImageUtils.backdropUrl(backdropPath),
+            isAdult = adult
         )
     }
 }
@@ -95,11 +100,11 @@ data class TmdbTvShow(
     fun toDomainSeries(): com.example.vista.domain.model.Series {
         return com.example.vista.domain.model.Series(
             id = id.toString(),
-            title = name ?: "Unknown",
-            overview = overview ?: "",
+            title = name?.trim().orEmpty().ifBlank { "Unknown" },
+            overview = overview?.trim().orEmpty(),
             posterUrl = TmdbImageUtils.posterUrl(posterPath),
             backdropUrl = TmdbImageUtils.backdropUrl(backdropPath),
-            firstAirYear = firstAirDate?.takeIf { it.isNotEmpty() && it.length >= 4 }?.let {
+            firstAirYear = firstAirDate?.takeIf { it.length >= 4 }?.let {
                 try { it.substring(0, 4).toIntOrNull() } catch (_: Exception) { null }
             },
             lastAirYear = null,
@@ -115,13 +120,15 @@ data class TmdbTvShow(
         )
     }
     
-    fun toMediaItem(): com.example.vista.domain.model.MediaItem.SeriesItem {
+    fun toMediaItem(): com.example.vista.domain.model.MediaItem.SeriesItem? {
+        val safeTitle = name?.trim().orEmpty()
+        if (safeTitle.isBlank()) return null
         return com.example.vista.domain.model.MediaItem.SeriesItem(
             id = id.toString(),
-            title = name ?: "Unknown",
+            title = safeTitle,
             posterUrl = TmdbImageUtils.posterUrl(posterPath),
             rating = voteAverage ?: 0.0,
-            year = firstAirDate?.takeIf { it.isNotEmpty() && it.length >= 4 }?.let {
+            year = firstAirDate?.takeIf { it.length >= 4 }?.let {
                 try { it.substring(0, 4).toIntOrNull() } catch (_: Exception) { null }
             },
             totalSeasons = numberOfSeasons,
@@ -450,42 +457,44 @@ data class TmdbMultiSearchResult(
     @SerializedName("release_date") val releaseDate: String?,
     @SerializedName("first_air_date") val firstAirDate: String?,
     @SerializedName("profile_path") val profilePath: String? = null,
-    @SerializedName("vote_average") val voteAverage: Double,
-    @SerializedName("vote_count") val voteCount: Int
+    @SerializedName("vote_average") val voteAverage: Double? = 0.0,
+    @SerializedName("vote_count") val voteCount: Int? = 0,
+    val adult: Boolean = false
 ) {
     fun toDomainMovie(): com.example.vista.domain.model.Movie {
         return com.example.vista.domain.model.Movie(
             id = id.toString(),
-            title = title ?: "Unknown",
-            overview = overview ?: "",
+            title = title?.trim().orEmpty().ifBlank { "Unknown" },
+            overview = overview?.trim().orEmpty(),
             posterUrl = TmdbImageUtils.posterUrl(posterPath),
             backdropUrl = TmdbImageUtils.backdropUrl(backdropPath),
-            releaseYear = releaseDate?.takeIf { it.isNotEmpty() && it.length >= 4 }?.let {
+            releaseYear = releaseDate?.takeIf { it.length >= 4 }?.let {
                 try { it.substring(0, 4).toIntOrNull() } catch (_: Exception) { null }
             },
             runtimeMinutes = null,
-            rating = voteAverage,
-            voteCount = voteCount,
+            rating = voteAverage ?: 0.0,
+            voteCount = voteCount ?: 0,
             genres = emptyList(),
             cast = emptyList(),
             director = null,
-            ageRating = null
+            ageRating = null,
+            isAdult = adult
         )
     }
 
     fun toDomainSeries(): com.example.vista.domain.model.Series {
         return com.example.vista.domain.model.Series(
             id = id.toString(),
-            title = name ?: "Unknown",
-            overview = overview ?: "",
+            title = name?.trim().orEmpty().ifBlank { "Unknown" },
+            overview = overview?.trim().orEmpty(),
             posterUrl = TmdbImageUtils.posterUrl(posterPath),
             backdropUrl = TmdbImageUtils.backdropUrl(backdropPath),
-            firstAirYear = firstAirDate?.takeIf { it.isNotEmpty() && it.length >= 4 }?.let {
+            firstAirYear = firstAirDate?.takeIf { it.length >= 4 }?.let {
                 try { it.substring(0, 4).toIntOrNull() } catch (_: Exception) { null }
             },
             lastAirYear = null,
-            rating = voteAverage,
-            voteCount = voteCount,
+            rating = voteAverage ?: 0.0,
+            voteCount = voteCount ?: 0,
             genres = emptyList(),
             cast = emptyList(),
             creators = emptyList(),
@@ -509,27 +518,30 @@ data class TmdbMultiSearchResult(
     fun toMediaItem(): com.example.vista.domain.model.MediaItem? {
         return when (mediaType) {
             "movie" -> {
-                val movieTitle = title ?: return null
+                val movieTitle = title?.trim().orEmpty()
+                if (movieTitle.isBlank()) return null
                 com.example.vista.domain.model.MediaItem.MovieItem(
                     id = id.toString(),
                     title = movieTitle,
                     posterUrl = TmdbImageUtils.posterUrl(posterPath),
-                    rating = voteAverage,
-                    year = releaseDate?.takeIf { it.isNotEmpty() }?.let {
+                    rating = voteAverage ?: 0.0,
+                    year = releaseDate?.takeIf { it.length >= 4 }?.let {
                         try { it.substring(0, 4).toIntOrNull() } catch (_: Exception) { null }
                     },
                     duration = null,
-                    backdropUrl = TmdbImageUtils.backdropUrl(backdropPath)
+                    backdropUrl = TmdbImageUtils.backdropUrl(backdropPath),
+                    isAdult = adult
                 )
             }
             "tv" -> {
-                val tvName = name ?: return null
+                val tvName = name?.trim().orEmpty()
+                if (tvName.isBlank()) return null
                 com.example.vista.domain.model.MediaItem.SeriesItem(
                     id = id.toString(),
                     title = tvName,
                     posterUrl = TmdbImageUtils.posterUrl(posterPath),
-                    rating = voteAverage,
-                    year = firstAirDate?.takeIf { it.isNotEmpty() }?.let {
+                    rating = voteAverage ?: 0.0,
+                    year = firstAirDate?.takeIf { it.length >= 4 }?.let {
                         try { it.substring(0, 4).toIntOrNull() } catch (_: Exception) { null }
                     },
                     totalSeasons = null,

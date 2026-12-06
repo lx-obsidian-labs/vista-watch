@@ -10,6 +10,10 @@ import com.example.vista.domain.model.AppTheme
 import com.example.vista.domain.model.CellularStreamingSetting
 import com.example.vista.util.CountryResolver
 import java.security.MessageDigest
+import java.security.SecureRandom
+import java.util.UUID
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -39,6 +43,7 @@ class PreferencesManager @Inject constructor(
         val NOTIF_RELEASES = booleanPreferencesKey("notif_releases")
         val NOTIF_TV_GUIDE = booleanPreferencesKey("notif_tv_guide")
         val SHARE_DIAGNOSTICS = booleanPreferencesKey("share_diagnostics")
+        val ANALYTICS_UUID = stringPreferencesKey("analytics_uuid")
         val AUDIO_LANGUAGE = stringPreferencesKey("audio_language")
         val DOUBLE_TAP_TO_SEEK = intPreferencesKey("double_tap_to_seek")
         val SHOW_ADULT_CONTENT = booleanPreferencesKey("show_adult_content")
@@ -86,6 +91,11 @@ class PreferencesManager @Inject constructor(
     }
 
     companion object {
+        private const val PIN_PREFIX = "pbkdf2"
+        private const val PIN_ITERATIONS = 120_000
+        private const val PIN_SALT_BYTES = 16
+        private const val PIN_KEY_BYTES = 32
+
         /** Non-renewable guest free-trial length. */
         const val GUEST_TRIAL_DAYS = 3L
 
@@ -330,18 +340,58 @@ class PreferencesManager @Inject constructor(
     suspend fun setParentalPin(pin: String) {
         context.dataStore.edit { prefs ->
             if (pin.isBlank()) prefs.remove(Keys.PARENTAL_PIN_HASH)
-            else prefs[Keys.PARENTAL_PIN_HASH] = hashPin(pin)
+            else prefs[Keys.PARENTAL_PIN_HASH] = newPinHash(pin)
         }
     }
 
-    suspend fun verifyParentalPin(pin: String): Boolean =
-        context.dataStore.data.map { prefs ->
-            val stored = prefs[Keys.PARENTAL_PIN_HASH]
-            stored.isNullOrBlank() || MessageDigest.isEqual(stored.toByteArray(), hashPin(pin).toByteArray())
-        }.first()
+    suspend fun verifyParentalPin(pin: String): Boolean {
+        val stored = context.dataStore.data.map { it[Keys.PARENTAL_PIN_HASH] }.first()
+        if (stored.isNullOrBlank()) return true
+        val valid = when {
+            stored.startsWith("$PIN_PREFIX$") -> verifyPbkdf2Pin(stored, pin)
+            else -> MessageDigest.isEqual(stored.toByteArray(), legacyPinHash(pin).toByteArray())
+        }
+        if (valid && !stored.startsWith("$PIN_PREFIX$")) {
+            context.dataStore.edit { it[Keys.PARENTAL_PIN_HASH] = newPinHash(pin) }
+        }
+        return valid
+    }
 
-    private fun hashPin(pin: String): String =
-        MessageDigest.getInstance("SHA-256").digest(pin.trim().toByteArray()).joinToString("") { "%02x".format(it) }
+    private fun newPinHash(pin: String): String {
+        val salt = ByteArray(PIN_SALT_BYTES).also { SecureRandom().nextBytes(it) }
+        val hash = derivePin(pin, salt, PIN_ITERATIONS)
+        return listOf(PIN_PREFIX, PIN_ITERATIONS.toString(), salt.toHex(), hash.toHex())
+            .joinToString("$")
+    }
+
+    private fun verifyPbkdf2Pin(stored: String, pin: String): Boolean {
+        val parts = stored.split('$')
+        if (parts.size != 4 || parts[0] != PIN_PREFIX) return false
+        val iterations = parts[1].toIntOrNull() ?: return false
+        if (iterations < 60_000 || iterations > 1_000_000) return false
+        val salt = parts[2].hexToBytes() ?: return false
+        val expected = parts[3].hexToBytes() ?: return false
+        return MessageDigest.isEqual(expected, derivePin(pin, salt, iterations))
+    }
+
+    private fun derivePin(pin: String, salt: ByteArray, iterations: Int): ByteArray {
+        val spec = PBEKeySpec(pin.trim().toCharArray(), salt, iterations, PIN_KEY_BYTES * 8)
+        return try {
+            SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
+        } finally {
+            spec.clearPassword()
+        }
+    }
+
+    private fun legacyPinHash(pin: String): String =
+        MessageDigest.getInstance("SHA-256").digest(pin.trim().toByteArray()).toHex()
+
+    private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
+
+    private fun String.hexToBytes(): ByteArray? {
+        if (length % 2 != 0 || any { it !in '0'..'9' && it !in 'a'..'f' && it !in 'A'..'F' }) return null
+        return ByteArray(length / 2) { index -> substring(index * 2, index * 2 + 2).toInt(16).toByte() }
+    }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { prefs ->
         val band = try { AgeBand.valueOf(prefs[Keys.AGE_BAND] ?: AgeBand.ADULT.name) } catch (_: Exception) { AgeBand.ADULT }
@@ -438,8 +488,22 @@ class PreferencesManager @Inject constructor(
         context.dataStore.edit { it[Keys.NOTIF_TV_GUIDE] = enabled }
     }
 
+    val shareDiagnostics: Flow<Boolean> = context.dataStore.data.map { it[Keys.SHARE_DIAGNOSTICS] ?: true }
+
     suspend fun updateShareDiagnostics(enabled: Boolean) {
         context.dataStore.edit { it[Keys.SHARE_DIAGNOSTICS] = enabled }
+    }
+
+    /** Stable pseudonymous id for optional first-party analytics; regenerated only on data clear. */
+    suspend fun analyticsUuid(): String {
+        var id = context.dataStore.data.map { it[Keys.ANALYTICS_UUID] ?: "" }.first()
+        if (id.isBlank()) {
+            id = UUID.randomUUID().toString()
+            context.dataStore.edit { prefs ->
+                if (prefs[Keys.ANALYTICS_UUID].isNullOrBlank()) prefs[Keys.ANALYTICS_UUID] = id
+            }
+        }
+        return id
     }
 
     suspend fun updateAudioLanguage(language: String) {

@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
 const title = 'Vista Watch: our most stable experience yet';
-const body = 'Playback is working smoothly in our latest device testing. Thank you for helping Vista Watch reach its most stable state yet! Version 1.0.12 for mobile and Android TV is expected in a few hours, with playback improvements and a more polished experience. Stay tuned.';
+const body = 'Version 1.0.12 for mobile and Android TV is expected in a few hours, with playback and catalog recovery improvements, refined TV navigation and a more polished experience. Stream availability still depends on providers. Stay tuned.';
 const message = {
   // The shared application subscribes both mobile and TV installations to this topic.
   topic: 'vista_updates',

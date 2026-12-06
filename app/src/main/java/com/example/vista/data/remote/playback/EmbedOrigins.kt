@@ -21,9 +21,12 @@ object EmbedOrigins {
     const val VIDSRCME = "https://vidsrc.me"
     const val MULTIEMBED = "https://multiembed.mov"
     const val NEXSTREAM = "https://api.codespecters.com"
+    const val SMASHYSTREAM = "https://player.smashy.stream"
+    const val AUTOEMBED = "https://autoembed.cc"
+    const val VIDSRCCC = "https://vidsrc.cc"
 
     /** Every origin that may host a main-frame page, as [host] values. */
-    val hosts: List<String> = listOf(VIDSRUC, VIDSRCPRO, TWOE, VIDSRCME, MULTIEMBED, NEXSTREAM)
+    val hosts: List<String> = listOf(VIDSRUC, VIDSRCPRO, TWOE, VIDSRCME, MULTIEMBED, NEXSTREAM, SMASHYSTREAM, AUTOEMBED, VIDSRCCC)
         .map { hostOf(it) }
         .filter { it.isNotEmpty() }
 

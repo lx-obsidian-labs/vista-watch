@@ -17,6 +17,9 @@ class EmbedOriginsTest {
         assertTrue(EmbedOrigins.allowsTopLevel("https://www.2embed.cc/embed/550"))
         assertTrue(EmbedOrigins.allowsTopLevel("https://vidsrc.me/embed/movie?tt0111161"))
         assertTrue(EmbedOrigins.allowsTopLevel("https://multiembed.mov/?video_id=550&tmdb=1"))
+        assertTrue(EmbedOrigins.allowsTopLevel("https://player.smashy.stream/movie/550"))
+        assertTrue(EmbedOrigins.allowsTopLevel("https://autoembed.cc/embed/movie/550"))
+        assertTrue(EmbedOrigins.allowsTopLevel("https://vidsrc.cc/v2/embed/movie/550"))
     }
 
     @Test
