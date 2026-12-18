@@ -31,6 +31,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -109,6 +113,7 @@ fun MediaCard(
         Modifier.combinedClickable(
             interactionSource = interactionSource,
             indication = null,
+            role = Role.Button,
             onClick = {
                 haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                 onClick()
@@ -123,14 +128,17 @@ fun MediaCard(
     }
 
     Column(
-        modifier = baseModifier.then(tapModifier)
+        modifier = baseModifier.then(tapModifier).semantics {
+            role = Role.Button
+            contentDescription = item.title
+        }
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(aspectRatio)
                 .clip(RoundedCornerShape(16.dp))
-                .background(RaisedSurface)
+                .background(ThemeColors.raisedSurface)
                 .border(
                     BorderStroke(
                         width = 1.dp,
@@ -216,7 +224,7 @@ fun MediaCard(
                         Text(
                             text = String.format(Locale.US, "%.1f", item.rating),
                             style = MaterialTheme.typography.labelSmall,
-                            color = PrimaryText,
+                            color = ThemeColors.primaryText,
                             fontWeight = FontWeight.Black,
                             fontSize = 11.sp
                         )
@@ -235,7 +243,7 @@ fun MediaCard(
                     Text(
                         text = item.title,
                         style = MaterialTheme.typography.labelLarge,
-                        color = PrimaryText,
+                        color = ThemeColors.primaryText,
                         fontWeight = FontWeight.Bold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -252,7 +260,7 @@ fun MediaCard(
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MutedText,
+                            color = ThemeColors.mutedText,
                             maxLines = 1,
                             fontSize = 11.sp
                         )
@@ -269,7 +277,7 @@ fun MediaCard(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.2.sp
                 ),
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -284,7 +292,7 @@ fun MediaCard(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MutedText,
+                    color = ThemeColors.mutedText,
                     maxLines = 1
                 )
             }

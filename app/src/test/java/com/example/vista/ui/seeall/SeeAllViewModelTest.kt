@@ -48,4 +48,17 @@ class SeeAllViewModelTest {
         assertNull(vm.uiState.value.error)
         assertEquals(2, vm.uiState.value.currentPage)
     }
+    @Test fun sameProviderIdForMovieAndSeriesKeepsBothTitles() = runTest(dispatcher) {
+        val movie = MediaItem.MovieItem("1399", "Movie with overlapping ID", null, null, null, null, null)
+        val series = MediaItem.SeriesItem("1399", "Series with overlapping ID", null, null, null, null, null)
+        coEvery { catalog.getSection(CatalogSection.TRENDING_MOVIES, 1) } returns listOf(movie, series)
+        val vm = SeeAllViewModel(
+            SavedStateHandle(mapOf("sectionId" to "trending_movies", "title" to "Trending")),
+            catalog, watchlist, preferences
+        )
+        advanceUntilIdle()
+        assertEquals(2, vm.uiState.value.items.size)
+        assertEquals(setOf("movie:1399", "series:1399"), vm.uiState.value.items.map { it.watchlistKey() }.toSet())
+    }
+
 }

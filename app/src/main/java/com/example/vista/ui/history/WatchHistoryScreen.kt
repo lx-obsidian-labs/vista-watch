@@ -45,7 +45,7 @@ fun WatchHistoryScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         Row(
             modifier = Modifier

@@ -81,7 +81,7 @@ fun SplashScreen(onSplashComplete: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background),
+            .background(com.example.vista.ui.theme.ThemeColors.background),
         contentAlignment = Alignment.Center
     ) {
         // Ambient Cinematic Glow - Dynamic

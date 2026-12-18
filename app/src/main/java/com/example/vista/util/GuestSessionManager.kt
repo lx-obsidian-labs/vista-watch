@@ -52,7 +52,11 @@ class GuestSessionManager @Inject constructor() {
      */
     fun recordPlayback(seconds: Int): Boolean {
         if (_limitReached.value || seconds <= 0) return _limitReached.value
-        _watchedSeconds.value = _watchedSeconds.value + seconds
+        // Saturate at the cap instead of allowing a large or malformed duration to overflow
+        // the Int counter and accidentally make the remaining allowance negative.
+        _watchedSeconds.value = (_watchedSeconds.value.toLong() + seconds.toLong())
+            .coerceAtMost(GUEST_PLAYBACK_CAP_SECONDS.toLong())
+            .toInt()
         if (_watchedSeconds.value >= GUEST_PLAYBACK_CAP_SECONDS) {
             _limitReached.value = true
         }

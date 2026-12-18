@@ -1,5 +1,7 @@
 # Vista Cinema - Build Report
 
+> **Status correction — 18 December 2026:** The 1.0.11 / versionCode 18 build and publication evidence below is historical. `CHANGELOG.md` records Android **1.0.12 / versionCode 19** as published and **1.0.13 / versionCode 20** as development. This report does not currently contain independently verified signed-APK, certificate, checksum, and live-manifest evidence for 1.0.12. Do not treat the older 1.0.11 evidence as verification of 1.0.12 or 1.0.13. Add a dated build section only after inspecting the actual artifact and recording its SHA-256, package/version metadata, signing certificate, CI run, and public manifest result.
+
 ## Latest verification: 1.0.11 / 18 — 15 November 2026
 
 ### Native iOS preview

@@ -22,12 +22,12 @@ fun OfflineView(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Background),
+            .background(ThemeColors.background),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(32.dp)
+            modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth().padding(24.dp)
         ) {
             Icon(
                 imageVector = Icons.Outlined.WifiOff,
@@ -41,7 +41,7 @@ fun OfflineView(
             Text(
                 text = "You're Offline",
                 style = MaterialTheme.typography.headlineSmall,
-                color = PrimaryText,
+                color = ThemeColors.primaryText,
                 fontWeight = FontWeight.Black
             )
             
@@ -50,7 +50,7 @@ fun OfflineView(
             Text(
                 text = "Check your internet connection and try again to continue your cinematic journey.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MutedText,
+                color = ThemeColors.secondaryText,
                 textAlign = TextAlign.Center
             )
             
@@ -60,9 +60,9 @@ fun OfflineView(
                 onClick = onRetry,
                 colors = ButtonDefaults.buttonColors(containerColor = Accent),
                 shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.height(48.dp).fillMaxWidth(0.6f)
+                modifier = Modifier.heightIn(min = 48.dp).fillMaxWidth()
             ) {
-                Text("Retry", color = PrimaryText, fontWeight = FontWeight.Bold)
+                Text("Retry", color = ThemeColors.primaryText, fontWeight = FontWeight.Bold)
             }
         }
     }

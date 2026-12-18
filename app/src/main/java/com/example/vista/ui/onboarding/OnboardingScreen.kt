@@ -53,7 +53,7 @@ fun OnboardingScreen(
 
     // Divided pager with animated hero + feature slides.
     if (uiState.isLoading) {
-        Box(Modifier.fillMaxSize().background(Background), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Accent) }
+        Box(Modifier.fillMaxSize().background(ThemeColors.background), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Accent) }
     } else if (!isWelcomeBack || forceTour) {
         WelcomeSequence(navController, viewModel, uiState)
     } else {
@@ -77,7 +77,7 @@ private fun WelcomeSequence(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
             .imePadding()
     ) {
         val artwork = if (step == 1) com.example.vista.artwork.VistaArtwork.ONBOARDING_ALT else com.example.vista.artwork.VistaArtwork.ONBOARDING
@@ -134,7 +134,7 @@ private fun WelcomeSequence(
         ) {
             Text(
                 if (step == 2) "Continue without naming me" else "Skip",
-                color = MutedText,
+                color = ThemeColors.mutedText,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Medium
             )
@@ -238,7 +238,7 @@ private fun ActOneBrand(uiState: OnboardingUiState) {
                     lineHeight = 26.sp,
                     fontWeight = FontWeight.Medium
                 ),
-                color = SecondaryText,
+                color = ThemeColors.secondaryText,
                 textAlign = TextAlign.Center
             )
         }
@@ -354,7 +354,7 @@ private fun ActTwoWhyVista(uiState: OnboardingUiState) {
                     fontWeight = FontWeight.Black,
                     letterSpacing = (-0.5).sp
                 ),
-                color = PrimaryText
+                color = ThemeColors.primaryText
             )
         }
         AnimatedTextEntry(delay = 150) {
@@ -515,7 +515,7 @@ private fun WelcomeBackScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
     ) {
         Box(
             modifier = Modifier

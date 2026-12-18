@@ -616,11 +616,86 @@ fun AiChatScreen(navController: NavController, viewModel: AiChatViewModel = hilt
                 // Prompt Chips
                 if (state.messages.isEmpty()) {
                     item {
-                        Surface(color = CardSurface, shape = RoundedCornerShape(20.dp)) {
-                            Column(Modifier.padding(20.dp)) {
-                                Text("What’s the plan tonight?", style = MaterialTheme.typography.titleLarge, color = PrimaryText, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.height(8.dp))
-                                Text("Find your next watch, compare titles or ask about entertainment news. Spoilers stay off unless you enable them.", color = SecondaryText, style = MaterialTheme.typography.bodyMedium)
+                        Surface(
+                            color = CardSurface,
+                            shape = RoundedCornerShape(24.dp),
+                            border = BorderStroke(1.dp, Accent.copy(alpha = 0.28f)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(
+                                        Brush.linearGradient(
+                                            listOf(Accent.copy(alpha = 0.22f), CardSurface, RaisedSurface)
+                                        )
+                                    )
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(horizontal = 22.dp, vertical = 24.dp),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(34.dp)
+                                                .background(Accent.copy(alpha = 0.18f), CircleShape),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Icon(
+                                                Icons.Outlined.AutoAwesome,
+                                                contentDescription = null,
+                                                tint = Accent,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                        Spacer(Modifier.width(10.dp))
+                                        Text(
+                                            "YOUR CINEMA COMPANION",
+                                            color = Accent,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                    Text(
+                                        "What are we watching tonight?",
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        color = PrimaryText,
+                                        fontWeight = FontWeight.Black
+                                    )
+                                    Text(
+                                        "Get recommendations for your mood, discover details about a title, explore entertainment news or manage your Vista library with natural language.",
+                                        color = SecondaryText,
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Surface(
+                                            color = RaisedSurface,
+                                            shape = RoundedCornerShape(50)
+                                        ) {
+                                            Text(
+                                                "Spoilers off by default",
+                                                color = SecondaryText,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                            )
+                                        }
+                                        Surface(
+                                            color = RaisedSurface,
+                                            shape = RoundedCornerShape(50)
+                                        ) {
+                                            Text(
+                                                "Personalised picks",
+                                                color = SecondaryText,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

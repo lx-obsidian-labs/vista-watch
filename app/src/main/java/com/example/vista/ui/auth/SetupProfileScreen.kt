@@ -55,7 +55,7 @@ fun SetupProfileScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background),
+            .background(ThemeColors.background),
         contentAlignment = Alignment.Center
     ) {
         Column(

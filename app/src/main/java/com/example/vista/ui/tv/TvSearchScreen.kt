@@ -10,6 +10,8 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -35,10 +37,7 @@ import androidx.tv.material3.*
 import com.example.vista.domain.model.toMediaItem
 import com.example.vista.domain.model.watchlistKey
 import com.example.vista.ui.search.SearchViewModel
-import com.example.vista.ui.theme.Background
-import com.example.vista.ui.theme.MutedText
-import com.example.vista.ui.theme.PrimaryText
-import com.example.vista.ui.theme.RaisedSurface
+import com.example.vista.ui.theme.ThemeColors
 
 /**
  * TV search: D-pad friendly, voice-first. A remote keyboard is painful, so the microphone is the
@@ -91,8 +90,9 @@ fun TvSearchScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Background)
+            .background(ThemeColors.background)
             .padding(horizontal = 64.dp, vertical = 40.dp)
+            .then(if (typedQuery.isBlank()) Modifier.verticalScroll(rememberScrollState()) else Modifier)
     ) {
         // Header: back, title, voice
         Row(
@@ -108,7 +108,7 @@ fun TvSearchScreen(
                 Text(
                     text = "Search",
                     style = MaterialTheme.typography.displaySmall,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Black
                 )
             }
@@ -129,16 +129,16 @@ fun TvSearchScreen(
                 viewModel.onQueryChange(it)
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Type a title, actor, or genre...", color = MutedText) },
+            placeholder = { Text("Type a title, actor, or genre...", color = ThemeColors.mutedText) },
             singleLine = true,
             shape = RoundedCornerShape(16.dp),
             colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = com.example.vista.ui.theme.Accent,
                 unfocusedBorderColor = Color.White.copy(alpha = 0.12f),
-                focusedContainerColor = RaisedSurface,
-                unfocusedContainerColor = RaisedSurface,
-                focusedTextColor = PrimaryText,
-                unfocusedTextColor = PrimaryText
+                focusedContainerColor = ThemeColors.raisedSurface,
+                unfocusedContainerColor = ThemeColors.raisedSurface,
+                focusedTextColor = ThemeColors.primaryText,
+                unfocusedTextColor = ThemeColors.primaryText
             )
         )
 
@@ -149,7 +149,7 @@ fun TvSearchScreen(
                 Text(
                     text = "Recent",
                     style = MaterialTheme.typography.titleMedium,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.height(12.dp))
@@ -170,7 +170,7 @@ fun TvSearchScreen(
                         ) {
                             Text(
                                 text = term,
-                                color = PrimaryText,
+                                color = ThemeColors.primaryText,
                                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
                             )
                         }
@@ -183,7 +183,7 @@ fun TvSearchScreen(
                 Text(
                     text = "Trending Now",
                     style = MaterialTheme.typography.titleMedium,
-                    color = PrimaryText,
+                    color = ThemeColors.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.height(12.dp))
@@ -204,7 +204,7 @@ fun TvSearchScreen(
                         ) {
                             Text(
                                 text = term,
-                                color = PrimaryText,
+                                color = ThemeColors.primaryText,
                                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
                             )
                         }
@@ -231,22 +231,26 @@ fun TvSearchScreen(
                 uiState.error != null -> {
                     Text(
                         text = "Search failed. Check your connection and try again.",
-                        color = MutedText,
+                        color = ThemeColors.mutedText,
                         style = MaterialTheme.typography.bodyLarge
                     )
+                    Spacer(Modifier.height(16.dp))
+                    Button(onClick = { viewModel.search(typedQuery) }) {
+                        Text("Try Again")
+                    }
                 }
                 results.isEmpty() -> {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                         Spacer(Modifier.height(48.dp))
                         Text(
                             text = "No results",
-                            color = PrimaryText,
+                            color = ThemeColors.primaryText,
                             style = MaterialTheme.typography.headlineSmall
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
                             text = "Try a different title or a voice search.",
-                            color = MutedText,
+                            color = ThemeColors.mutedText,
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -254,7 +258,7 @@ fun TvSearchScreen(
                 else -> {
                     LazyVerticalGrid(
                         state = resultGridState,
-                        columns = GridCells.Adaptive(160.dp),
+                        columns = GridCells.Adaptive(minSize = 200.dp),
                         verticalArrangement = Arrangement.spacedBy(20.dp),
                         horizontalArrangement = Arrangement.spacedBy(20.dp),
                         modifier = Modifier.fillMaxSize().focusRestorer().focusGroup(),

@@ -56,6 +56,35 @@ class AuthViewModelTest {
         assertTrue(vm.uiState.value.isUserLoggedIn)
         coVerify(exactly = 1) { firebase.createUserWithEmail(any(), any()) }
     }
+    @Test fun activeGuestTrialEntersGuestModeWithoutCallingFirebase() = runTest(dispatcher) {
+        coEvery { preferences.startOrCheckGuestTrial() } returns true
+        val vm = AuthViewModel(firebase, mockk(), preferences)
+        advanceUntilIdle()
+
+        vm.continueAsGuest()
+        advanceUntilIdle()
+
+        assertTrue(vm.uiState.value.isGuest)
+        assertFalse(vm.uiState.value.isLoading)
+        coVerify(exactly = 1) { preferences.startOrCheckGuestTrial() }
+        coVerify(exactly = 1) { preferences.setGuestMode(true) }
+        coVerify(exactly = 0) { firebase.signInWithEmail(any(), any()) }
+    }
+
+    @Test fun expiredGuestTrialDoesNotEnableGuestMode() = runTest(dispatcher) {
+        coEvery { preferences.startOrCheckGuestTrial() } returns false
+        val vm = AuthViewModel(firebase, mockk(), preferences)
+        advanceUntilIdle()
+
+        vm.continueAsGuest()
+        advanceUntilIdle()
+
+        assertFalse(vm.uiState.value.isGuest)
+        assertFalse(vm.uiState.value.isLoading)
+        assertTrue(vm.uiState.value.error.orEmpty().contains("trial has ended"))
+        coVerify(exactly = 0) { preferences.setGuestMode(true) }
+    }
+
     @Test fun invalidInputsNeverReachFirebaseAndSignOutDoesNotLeaveASpinner() = runTest(dispatcher) {
         val vm = AuthViewModel(firebase, mockk(), preferences)
         advanceUntilIdle()

@@ -29,13 +29,13 @@ fun DownloadsScreen(navController: NavController, viewModel: DownloadsViewModel 
     var height by rememberSaveable { mutableIntStateOf(720) }
     LaunchedEffect(state.defaultHeight) { height = state.defaultHeight }
     var deleting by remember { mutableStateOf<OfflineEntry?>(null) }
-    LazyColumn(Modifier.fillMaxSize().background(Background), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    LazyColumn(Modifier.fillMaxSize().background(ThemeColors.background), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { navController.popBackStack() }) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = PrimaryText) }
+                IconButton(onClick = { navController.popBackStack() }) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = ThemeColors.primaryText) }
                 Column {
-                    Text("Downloads", style = MaterialTheme.typography.headlineMedium, color = PrimaryText, fontWeight = FontWeight.Bold)
-                    Text("Your movie nights, even offline", color = SecondaryText)
+                    Text("Downloads", style = MaterialTheme.typography.headlineMedium, color = ThemeColors.primaryText, fontWeight = FontWeight.Bold)
+                    Text("Your movie nights, even offline", color = ThemeColors.secondaryText)
                 }
             }
         }
@@ -45,7 +45,7 @@ fun DownloadsScreen(navController: NavController, viewModel: DownloadsViewModel 
         }
         state.target?.let { target -> item {
             Card {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.fillMaxWidth().widthIn(max = 760.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(target.label, style = MaterialTheme.typography.titleMedium)
                     Text("Check whether a direct media source is available. Embedded pages cannot be saved as movies.", style = MaterialTheme.typography.bodySmall)
                     Button(onClick = viewModel::checkSources, enabled = !state.busy) { Text("Find download sources") }
@@ -78,7 +78,7 @@ fun DownloadsScreen(navController: NavController, viewModel: DownloadsViewModel 
         }
         items(state.entries, key = { it.id }) { entry ->
             Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.fillMaxWidth().widthIn(max = 760.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(entry.metadata.target.label, fontWeight = FontWeight.SemiBold)
                     Text("${entry.metadata.quality} · ${entry.metadata.provider}", style = MaterialTheme.typography.labelMedium)
                     val label = when (entry.state) {

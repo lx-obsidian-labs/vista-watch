@@ -75,7 +75,7 @@ fun TvHomeScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Background),
+                    .background(com.example.vista.ui.theme.ThemeColors.background),
                 contentAlignment = Alignment.Center
             ) {
                 androidx.compose.material3.CircularProgressIndicator(color = com.example.vista.ui.theme.Accent)
@@ -85,7 +85,7 @@ fun TvHomeScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Background),
+                    .background(com.example.vista.ui.theme.ThemeColors.background),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -137,7 +137,7 @@ fun TvHomeScreen(
                 state = listState,
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Background),
+                    .background(com.example.vista.ui.theme.ThemeColors.background),
                 contentPadding = PaddingValues(top = 28.dp, bottom = 64.dp)
             ) {
                 // Header: brand + search entry. Search is a destination on TV (voice-first),
@@ -196,8 +196,13 @@ fun TvHomeScreen(
                         ) {
                             Box(Modifier.fillMaxSize()) {
                             com.example.vista.ui.components.CoilImage(
-                                url = movie.posterUrl,
-                                contentDescription = null,
+                                url = when (movie) {
+                                    is MediaItem.MovieItem -> movie.backdropUrl ?: movie.posterUrl
+                                    is MediaItem.SeriesItem -> movie.backdropUrl ?: movie.posterUrl
+                                    is MediaItem.ContinueWatchingItem -> movie.backdropUrl ?: movie.posterUrl
+                                    is MediaItem.SocialBuzzItem -> movie.posterUrl
+                                },
+                                contentDescription = movie.title,
                                 modifier = Modifier.fillMaxSize()
                             )
 
@@ -348,7 +353,12 @@ fun TvMediaCard(
             .border(2.dp, borderColor, RoundedCornerShape(6.dp))
     ) {
         com.example.vista.ui.components.CoilImage(
-            url = item.posterUrl,
+            url = when (item) {
+                is MediaItem.MovieItem -> item.backdropUrl ?: item.posterUrl
+                is MediaItem.SeriesItem -> item.backdropUrl ?: item.posterUrl
+                is MediaItem.ContinueWatchingItem -> item.backdropUrl ?: item.posterUrl
+                is MediaItem.SocialBuzzItem -> item.posterUrl
+            },
             contentDescription = item.title,
             modifier = Modifier.fillMaxSize()
         )
