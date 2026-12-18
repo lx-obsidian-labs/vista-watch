@@ -24,6 +24,11 @@ on:
       - 'gradle.properties'
       - 'gradle.properties.example'
       - 'backend/**'
+      - 'README.md'
+      - 'SECURITY.md'
+      - 'CONTRIBUTING.md'
+      - 'RELEASE_GOVERNANCE.md'
+      - '.github/PULL_REQUEST_TEMPLATE.md'
       - '.github/workflows/android-ci.yml'
 
 permissions:
