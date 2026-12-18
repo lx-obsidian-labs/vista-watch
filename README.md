@@ -7,9 +7,17 @@ own website.
 
 **Public release:** Android 1.0.12 (versionCode 19), published 17 November 2026 as an optional update; see [`CHANGELOG.md`](CHANGELOG.md). The signed APK is stored in GitHub; Cloudflare Pages serves the website, release information and redirect-only CDN download routes. A native iOS arm64 device archive and unsigned IPA are also hosted; Apple signing/provisioning is still required for iPhone installation. Device coverage and earlier-release limitations are disclosed in [`docs/PUBLIC_RELEASE_1_0_11.md`](docs/PUBLIC_RELEASE_1_0_11.md). Android min SDK 24 (Android 7.0+), target SDK 35. Native iOS: 17+.
 
-**Website / APK repository:** [lx-obsidian-labs/lx-obsidian-portal](https://github.com/lx-obsidian-labs/lx-obsidian-portal), branch `master`. Public downloads: [Vista Cinema](https://lxobsidianportal.co.za/vista.html). See `DEPLOYMENT.md` for the verified publishing destinations and current release status.
+**Website / APK repository:** [lx-obsidian-labs/lx-obsidian-portal](https://github.com/lx-obsidian-labs/lx-obsidian-portal), branch `master`. Public downloads: [Vista Watch downloads](https://lxobsidianportal.co.za/vista.html). See `DEPLOYMENT.md` for publishing destinations and release procedures. The repository default branch currently points to `ios/native-preview-1.0.11`; reconcile this preview branch with the Android release source of truth before making further release commits.
 
 ---
+
+## Repository and release status
+
+- The changelog identifies Android **1.0.12 / versionCode 19** as published on 17 November 2026; **1.0.13 / versionCode 20** is development work, not a public release claim.
+- The repository default branch is currently `ios/native-preview-1.0.11`. This branch name does not match the latest Android release line. Treat it as a branch/release-management issue and do not assume that it is the correct source for Android release publication.
+- No push workflow run was returned for the inspected commit `2ef3640364d98cf18c8f97dda8e2e92405fdcd18`. Android build, automated tests and release verification remain **not verified** for that commit.
+- The iOS artifacts are unsigned and require Apple signing/provisioning before installation on an iPhone.
+- The README, deployment runbook, changelog, website download page and installation PDF must remain aligned on product name, version and artifact status.
 
 ## Features
 
