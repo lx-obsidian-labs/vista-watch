@@ -79,6 +79,38 @@ The manifest declares Internet, network-state, foreground data-sync service, mic
 - `.gitignore` excludes environment files, Gradle properties, keystores, signing properties, Firebase service-account files, and common secret files.
 - ProGuard rules retain reflective Gson/Retrofit model types. Release minification remains disabled due to the documented catalog regression; changing that requires independent runtime regression testing.
 
+
+### A-05 — Update download redirects are not independently constrained
+
+**Severity: Medium; integrity verification reduces, but does not remove, the risk.**
+
+Evidence: `InAppUpdateManager` validates that the manifest's initial APK URL uses HTTPS and the exact `lxobsidianportal.co.za` host. Its manifest-fetching OkHttp client follows redirects, and the APK itself is handed to Android `DownloadManager`, which may follow HTTP redirects. The downloaded file is checked against the manifest SHA-256 and expected size before installation, which is an important integrity control.
+
+The initial-host check does not prove that every redirect destination remains on the approved origin. A compromised redirect target or unsafe redirect configuration could cause an unintended host to receive the download request. The manifest hash prevents a different APK from passing integrity verification unless the manifest/hash trust boundary is also compromised.
+
+**Required follow-up:**
+- Use a redirect policy that validates every redirect hop, or fetch the APK through a controlled server endpoint that does not redirect off-origin.
+- Confirm the final response URL and HTTPS scheme before accepting the download.
+- Preserve the existing SHA-256 and exact-size checks; add tests for redirect-to-untrusted-host, downgrade, malformed URL, and hash mismatch.
+- Do not change the production manifest or current update behavior as part of this documentation-only review.
+
+### A-06 — Direct media downloader accepts caller-provided URLs, headers and filenames
+
+**Severity: Medium; actual exposure depends on the callers and source trust.**
+
+Evidence: `LinkDownloader.downloadLink` parses the supplied URL without validating its scheme or host, forwards every caller-provided header, and accepts an optional `destinationFileName` without applying the same filename sanitization used for the default title-derived name. `downloadSource` forwards the `StreamSource` URL and headers directly.
+
+The method may be safe when all callers supply trusted, validated resolver output, but this trust boundary is not enforced by the downloader itself. An unsafe caller could request a cleartext or unexpected URL, forward sensitive headers to an unintended host, or provide a path-like filename.
+
+**Required follow-up:**
+- Trace every call site and document the provenance/validation of `StreamSource.url` and its headers.
+- Require HTTPS and reject URLs with user-info or malformed hosts.
+- Allow only an explicit set of request headers and ensure credentials/cookies are scoped to the intended provider origin.
+- Normalize the destination filename to a single safe path segment; reject separators, dot segments, control characters and empty names.
+- Add unit tests for HTTP, malformed URLs, cross-origin sensitive headers, path traversal, and valid provider download URLs.
+
+Do not add a blanket provider host allowlist without understanding the resolver's CDN model; the streaming providers legitimately use independent media hosts.
+
 ## Review limitations
 
 This is a static configuration review, not a penetration test or complete source-code audit. It does not establish whether a credential has been abused, whether every network request is correctly authenticated, or whether every file-sharing call is safe. Source call-site review, dependency scanning, runtime testing, and a backup-data inventory remain necessary.
