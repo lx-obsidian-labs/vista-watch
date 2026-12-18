@@ -24,7 +24,7 @@ The `master` branch is substantially stale: its Android Gradle configuration rem
 GitHub's compare endpoint reported:
 
 - `master...investor-readiness/development`: development is **85 commits ahead, 0 behind**; the comparison spans 300 changed files.
-- `ios/native-preview-1.0.11...investor-readiness/development`: development is **78 commits ahead and 1 behind**; the comparison reports 42 changed files. This is a divergent history, not a clean fast-forward.
+- `ios/native-preview-1.0.11...investor-readiness/development`: development is **78 commits ahead and 3 behind** at the latest comparison; the comparison reports 42 changed files. This is a divergent history, not a clean fast-forward.
 - `master...ios/native-preview-1.0.11`: default is **8 commits ahead, 0 behind**.
 
 The default and development branches currently return the same blob SHA for `app/build.gradle.kts` (`028d9021485a8c31de22118131400df70ba21afc`), which declares `versionName = "1.0.13"` and `versionCode = 20`. That single matching file does not prove the complete application trees are identical.
@@ -52,6 +52,10 @@ Do not erase these historical records. Add a current release record with actual 
 - The Android workflow file was not present on the current default branch during this audit.
 - `.github/workflows/vista-ios.yml` exists on both the default and development branches. It builds/tests the SwiftUI app on macOS and packages simulator/device-unsigned outputs.
 - No push-triggered workflow runs were returned for the inspected commits `83093f0`, `2ef3640` or `173c062`. This is **not verified CI success**. Confirm current branch-head runs after reconciliation.
+
+## Draft review request
+
+A draft pull request has been opened for review: [#1 — Reconcile Android development branch with iOS preview default](https://github.com/lx-obsidian-labs/vista-watch/pull/1). GitHub currently reports it as **not mergeable**. The draft is intentionally not merged. Resolve the reported mergeability issue and complete the review/checks before considering any integration.
 
 ## Safe reconciliation plan
 
