@@ -5,7 +5,7 @@ Browse and search movies and series, read cast and "where to watch" info, build 
 and stream titles through multiple embed sources. Ships with in-app updates delivered from its
 own website.
 
-**Public release:** Android 1.0.12 (versionCode 19), published 17 November 2026 as an optional update; see [`CHANGELOG.md`](CHANGELOG.md). The signed APK is stored in GitHub; Cloudflare Pages serves the website, release information and redirect-only CDN download routes. A native iOS arm64 device archive and unsigned IPA are also hosted; Apple signing/provisioning is still required for iPhone installation. Device coverage and earlier-release limitations are disclosed in [`docs/PUBLIC_RELEASE_1_0_11.md`](docs/PUBLIC_RELEASE_1_0_11.md). Android min SDK 24 (Android 7.0+), target SDK 35. Native iOS: 17+.
+**Pinned maintenance baseline:** Android 1.0.12 (versionCode 19). The repository maintenance line is deliberately pinned to the existing production version; do not increment the version, publish a new APK, or modify the public update manifest without explicit release authorization. See [`RELEASE_GOVERNANCE.md`](RELEASE_GOVERNANCE.md) and [`CHANGELOG.md`](CHANGELOG.md). The signed APK is stored in GitHub; Cloudflare Pages serves the website, release information and redirect-only CDN download routes. A native iOS arm64 device archive and unsigned IPA are also hosted; Apple signing/provisioning is still required for iPhone installation. Device coverage and earlier-release limitations are disclosed in [`docs/PUBLIC_RELEASE_1_0_11.md`](docs/PUBLIC_RELEASE_1_0_11.md). Android min SDK 24 (Android 7.0+), target SDK 35. Native iOS: 17+.
 
 **Website / APK repository:** [lx-obsidian-labs/lx-obsidian-portal](https://github.com/lx-obsidian-labs/lx-obsidian-portal), branch `master`. Public downloads: [Vista Watch downloads](https://lxobsidianportal.co.za/vista.html). See `DEPLOYMENT.md` for publishing destinations and release procedures. The repository default branch currently points to `ios/native-preview-1.0.11`; reconcile this preview branch with the Android release source of truth before making further release commits. See [`docs/BRANCH_AND_RELEASE_RECONCILIATION.md`](docs/BRANCH_AND_RELEASE_RECONCILIATION.md) for the verified branch comparison and safe migration plan.
 
@@ -13,7 +13,7 @@ own website.
 
 ## Repository and release status
 
-- The changelog identifies Android **1.0.12 / versionCode 19** as published on 17 November 2026; **1.0.13 / versionCode 20** is development work, not a public release claim.
+- The maintained Android configuration is pinned to **1.0.12 / versionCode 19**. Do not introduce or describe a 1.0.13 release in this maintenance line.
 - The repository default branch is currently `ios/native-preview-1.0.11`. This branch name does not match the latest Android release line. Treat it as a branch/release-management issue and do not assume that it is the correct source for Android release publication.
 - No push workflow run was returned for the inspected commit `2ef3640364d98cf18c8f97dda8e2e92405fdcd18`. Android build, automated tests and release verification remain **not verified** for that commit.
 - The iOS artifacts are unsigned and require Apple signing/provisioning before installation on an iPhone.
@@ -151,7 +151,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 > `proguard-rules.pro` (`-keep class com.example.vista.data.remote.**`), so R8 can be re-enabled
 > later after a device smoke test if a smaller APK is desired.
 
-## Continuous integration
+## Release governance\n\n`app/build.gradle.kts` is pinned to Android **1.0.12 / versionCode 19** for maintenance. Any version change, signed release build, publication, website deployment, or update-manifest modification requires explicit release authorization and the verification gates in [`RELEASE_GOVERNANCE.md`](RELEASE_GOVERNANCE.md). Debug CI artifacts are test outputs only and must never be presented as production downloads.\n\n## Continuous integration
 
 GitHub Actions workflow `.github/workflows/android-ci.yml` runs Android unit tests, Android lint, a debug APK assembly, and backend Node.js tests on relevant pushes and pull requests. CI creates a clearly non-production Firebase configuration for build-time plugin validation; it does not sign or publish a release APK. See the workflow run for the actual result of each commit.
 
