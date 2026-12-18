@@ -50,7 +50,7 @@ jobs:
       - name: Enforce pinned Android maintenance version
         shell: bash
         run: |
-          grep -Eq '^\\s*versionCode = 19\\s*
+          grep -Eq '^[[:space:]]*versionCode = 19[[:space:]]*$' app/build.gradle.kts
         uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
@@ -135,7 +135,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm test
  app/build.gradle.kts
-          grep -Eq '^\\s*versionName = "1\\.0\\.12"\\s*
+          grep -Eq '^[[:space:]]*versionName = "1\.0\.12"[[:space:]]*$' app/build.gradle.kts
         uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
