@@ -37,13 +37,15 @@ Use JDK 17 and the repository Gradle wrapper.
 ./gradlew --no-daemon :app:assembleDebug
 ```
 
-For backend changes, use the repository's current npm install flow. The committed lockfile currently omits optional platform package entries, so `npm ci` fails until the lockfile is regenerated and reviewed in a separate change.
+For backend changes, use the committed lockfile and validate reproducible installs with `npm ci`. The lockfile repair restores the missing `semver` entry required by `sharp`; CI now runs the same clean-install command before backend tests. Do not use `npm install` as a substitute for lockfile validation.
 
 ```bash
 cd backend
-npm install --ignore-scripts --no-audit --no-fund
+npm ci --ignore-scripts --no-audit --no-fund
 npm test
 ```
+
+The lockfile change is accepted only when the CI `npm ci` job passes on the exact PR head.
 
 On Windows, use `gradlew.bat` instead of `./gradlew`.
 
