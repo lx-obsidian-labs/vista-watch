@@ -140,5 +140,5 @@ jobs:
       - name: Run backend tests
         working-directory: backend
         run: |
-          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --ignore-scripts --no-audit --no-fund
           npm test
