@@ -37,11 +37,11 @@ Use JDK 17 and the repository Gradle wrapper.
 ./gradlew --no-daemon :app:assembleDebug
 ```
 
-For backend changes:
+For backend changes, use the repository's current npm install flow. The committed lockfile currently omits optional platform package entries, so `npm ci` fails until the lockfile is regenerated and reviewed in a separate change.
 
 ```bash
 cd backend
-npm ci --ignore-scripts --no-audit --no-fund
+npm install --ignore-scripts --no-audit --no-fund
 npm test
 ```
 
