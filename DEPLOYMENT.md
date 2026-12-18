@@ -1,6 +1,8 @@
 # Vista Cinema deployment runbook
 
-> **Status correction — 18 December 2026:** The current release record in `CHANGELOG.md` identifies Android **1.0.12 / versionCode 19** as published (17 November 2026) and **1.0.13 / versionCode 20** as development work. The November 15 / 1.0.11 and 1.0.9 deployment instructions below are historical snapshots, not a verified current deployment procedure. Do not use their old version numbers, manifest examples, or release commands for a new publication. Before another release, verify the live update manifest, downloaded APK hash, signing certificate, website deployment, and current release notes; record the evidence here.
+> **Owner-approved maintenance restriction — 18 December 2026:** The active maintenance line is pinned to Android **1.0.12 / versionCode 19**. No later version, release build, APK publication, update-manifest edit, announcement, or production deployment is authorized by routine maintenance work. Older version numbers and release commands in this historical runbook are retained only as archival evidence; do not execute them. Follow `RELEASE_GOVERNANCE.md` for the explicit authorization and verification gates.
+
+> **Historical runbook correction — 18 December 2026:** The current release record in `CHANGELOG.md` identifies Android **1.0.12 / versionCode 19** as the current production baseline. Earlier forward-looking version references are superseded by the owner-approved maintenance pin. The November 15 / 1.0.11 and 1.0.9 deployment instructions below are historical snapshots, not a verified current deployment procedure. Do not use their old version numbers, manifest examples, or release commands for a new publication. Before another release, verify the live update manifest, downloaded APK hash, signing certificate, website deployment, and current release notes; record the evidence here.
 
 Last verified: **November 15, 2026**.
 
