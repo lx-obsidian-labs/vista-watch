@@ -1,6 +1,8 @@
 # Vista Cinema - Build Report
 
-> **Status correction — 18 December 2026:** The 1.0.11 / versionCode 18 build and publication evidence below is historical. `CHANGELOG.md` records Android **1.0.12 / versionCode 19** as published and **1.0.13 / versionCode 20** as development. This report does not currently contain independently verified signed-APK, certificate, checksum, and live-manifest evidence for 1.0.12. Do not treat the older 1.0.11 evidence as verification of 1.0.12 or 1.0.13. Add a dated build section only after inspecting the actual artifact and recording its SHA-256, package/version metadata, signing certificate, CI run, and public manifest result.
+> **Maintenance baseline — 18 December 2026:** Owner instruction pins the repository maintenance line to Android **1.0.12 / versionCode 19**. This instruction supersedes older roadmap or changelog references to a future version. No newer application version is authorized, and maintenance CI must not be represented as a release build. The production update manifest and existing signed APK remain untouched. The latest maintenance PR CI run [#50275304899](https://github.com/lx-obsidian-labs/vista-watch/actions/runs/50275304899) passed Android and backend jobs on commit `edc3d28564dfe94b87b88906b3a470c6d240d407`; Android CI performs unit tests, lint and debug APK assembly only. Its debug artifact is not a signed production APK and does not establish production release verification.
+
+> **Historical evidence correction — 18 December 2026:** The 1.0.11 / versionCode 18 build and publication evidence below is historical. `CHANGELOG.md` records Android **1.0.12 / versionCode 19** as published. Any older roadmap references to a future version are superseded by the owner-approved 1.0.12 maintenance pin. This report does not currently contain independently verified signed-APK, certificate, checksum, and live-manifest evidence for 1.0.12. Do not treat the older 1.0.11 evidence or the maintenance CI debug artifact as verification of the signed 1.0.12 production APK. Add a dated build section only after inspecting the actual artifact and recording its SHA-256, package/version metadata, signing certificate, CI run, and public manifest result.
 
 ## Latest verification: 1.0.11 / 18 — 15 November 2026
 
@@ -194,4 +196,6 @@ See `README.md` for the module layout and build commands, `DEPLOYMENT.md` for sh
 
 ---
 
-**Current result: 1.0.9 signed release and debug builds successful; release artifacts and mandatory manifest prepared for publication.**
+**Maintenance baseline:** production remains Vista Watch 1.0.12 / versionCode 19. This branch is maintenance-only. CI builds debug APKs for validation; they are not signed production releases. The production update manifest, signed APK, download URL, SHA-256, size, signing identity, release tags and Cloudflare deployment are outside this maintenance scope.
+
+**Current verification:** backend CI passed on commit `bba582c` using `npm ci` followed by all 28 backend tests (0 failures). The backend lockfile repair restores the missing `sharp` → `semver` package record. Android CI is still running on that exact head; the preceding tested revision `9e087fd` passed Android unit tests, lint and debug assembly.
