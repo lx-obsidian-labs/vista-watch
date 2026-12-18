@@ -2,9 +2,9 @@
 
 All notable changes to Vista Watch.
 
-## [1.0.13] — In development
+## Future development notes — paused; not authorized for release
 
-VersionCode **20**. AI entertainment and spoken-conversation development.
+The following work notes are retained for historical planning only. They are not an active release target and must not be built, published, announced, or deployed as a new application version. The owner has pinned the active maintenance line to Android **1.0.12 / versionCode 19**. Any future version change requires separate explicit authorization.
 
 ### Added
 - Chat and Entertainment Brief sections, source cards with publisher dates, selectable answers, Copy/Read aloud and contextual news follow-ups.
@@ -29,7 +29,7 @@ These are development changes, not evidence of public deployment or completed li
 - Made diagnostics sharing opt-in for new installations and fail-closed until saved consent loads; clarified the Settings disclosure.
 - Added `INVESTOR_READINESS_AUDIT.md` to track security, feature verification, release evidence and licensing diligence.
 
-These changes are being evaluated on `investor-readiness/development`; they are not yet part of a public release.
+These changes were evaluated on `investor-readiness/development`; they are not part of the production 1.0.12 release and remain paused. Do not use this section as authorization to create a later version.
 
 ## [1.0.12] — Published 2026-11-17
 
