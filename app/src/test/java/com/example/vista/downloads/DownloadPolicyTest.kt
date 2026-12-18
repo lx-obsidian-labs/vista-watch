@@ -27,4 +27,11 @@ class DownloadPolicyTest {
         assertNotNull(DownloadPolicy.unavailableReason(source(expiry = now + 30_000), now))
         assertNull(DownloadPolicy.unavailableReason(source(expiry = (now + 120_000) / 1_000), now))
     }
+    @Test fun offlineDownloadsRejectNonHttpsAndMalformedSourceUrls() {
+        assertNotNull(DownloadPolicy.unavailableReason(source().copy(url = "http://media.example/title.m3u8"), 0))
+        assertNotNull(DownloadPolicy.unavailableReason(source().copy(url = "file:///sdcard/title.m3u8"), 0))
+        assertNotNull(DownloadPolicy.unavailableReason(source().copy(url = "javascript:alert(1)"), 0))
+        assertNotNull(DownloadPolicy.unavailableReason(source().copy(url = "not-a-url"), 0))
+        assertNull(DownloadPolicy.unavailableReason(source(), 0))
+    }
 }
