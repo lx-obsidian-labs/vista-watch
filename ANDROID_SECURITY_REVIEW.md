@@ -100,10 +100,12 @@ The initial-host check does not prove that every redirect destination remains on
 
 Evidence: `LinkDownloader.downloadLink` parses the supplied URL without validating its scheme or host, forwards every caller-provided header, and accepts an optional `destinationFileName` without applying the same filename sanitization used for the default title-derived name. `downloadSource` forwards the `StreamSource` URL and headers directly.
 
-The method may be safe when all callers supply trusted, validated resolver output, but this trust boundary is not enforced by the downloader itself. An unsafe caller could request a cleartext or unexpected URL, forward sensitive headers to an unintended host, or provide a path-like filename.
+The primary offline-download flow has additional upstream checks: `DownloadsViewModel` filters sources through `DownloadPolicy`, and `OfflineDownloads.enqueue` repeats that policy check before creating a download. `DownloadPolicy` currently requires an `https://` URL and blocks known embed-ad URLs; `OfflineDownloads.httpFactory` also limits forwarded headers to `User-Agent`, `Referer`, and `Origin`. This materially reduces exposure in that flow. However, `LinkDownloader` itself has no equivalent guard, and the full repository call-site search has not yet established whether it is reachable from active UI or legacy code. Treat this as a defense-in-depth finding pending call-site tracing, not evidence that the primary offline-download flow currently accepts arbitrary cleartext URLs. An unsafe caller of the helper could still provide an unexpected URL, forward sensitive headers, or supply a path-like filename.
 
 **Required follow-up:**
-- Trace every call site and document the provenance/validation of `StreamSource.url` and its headers.
+- Trace every `LinkDownloader` call site and establish whether the helper is reachable from active UI or retained legacy code.
+- Keep the existing `DownloadPolicy` validation in both source selection and `OfflineDownloads.enqueue`; add explicit unit tests for malformed URLs, non-HTTPS schemes, and redirect behavior where supported.
+- Document the provenance/validation of `StreamSource.url` and its headers.
 - Require HTTPS and reject URLs with user-info or malformed hosts.
 - Allow only an explicit set of request headers and ensure credentials/cookies are scoped to the intended provider origin.
 - Normalize the destination filename to a single safe path segment; reject separators, dot segments, control characters and empty names.
