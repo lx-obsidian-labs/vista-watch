@@ -17,6 +17,7 @@ on:
       - 'BASELINE_AUDIT.md'
       - 'docs/**'
       - 'SECURITY.md'
+      - 'ANDROID_SECURITY_REVIEW.md'
       - 'CONTRIBUTING.md'
       - 'RELEASE_GOVERNANCE.md'
       - '.github/PULL_REQUEST_TEMPLATE.md'
