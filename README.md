@@ -151,7 +151,11 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 > `proguard-rules.pro` (`-keep class com.example.vista.data.remote.**`), so R8 can be re-enabled
 > later after a device smoke test if a smaller APK is desired.
 
-## Release governance\n\n`app/build.gradle.kts` is pinned to Android **1.0.12 / versionCode 19** for maintenance. Any version change, signed release build, publication, website deployment, or update-manifest modification requires explicit release authorization and the verification gates in [`RELEASE_GOVERNANCE.md`](RELEASE_GOVERNANCE.md). Debug CI artifacts are test outputs only and must never be presented as production downloads.\n\n## Continuous integration
+## Release governance
+
+`app/build.gradle.kts` is pinned to Android **1.0.12 / versionCode 19** for maintenance. Any version change, signed release build, publication, website deployment, or update-manifest modification requires explicit release authorization and the verification gates in [`RELEASE_GOVERNANCE.md`](RELEASE_GOVERNANCE.md). Debug CI artifacts are test outputs only and must never be presented as production downloads.
+
+## Continuous integration
 
 GitHub Actions workflow `.github/workflows/android-ci.yml` runs Android unit tests, Android lint, a debug APK assembly, and backend Node.js tests on relevant pushes and pull requests. CI creates a clearly non-production Firebase configuration for build-time plugin validation; it does not sign or publish a release APK. See the workflow run for the actual result of each commit.
 
