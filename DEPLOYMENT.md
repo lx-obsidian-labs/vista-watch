@@ -1,5 +1,7 @@
 # Vista Cinema deployment runbook
 
+> **Status correction — 18 December 2026:** The current release record in `CHANGELOG.md` identifies Android **1.0.12 / versionCode 19** as published (17 November 2026) and **1.0.13 / versionCode 20** as development work. The November 15 / 1.0.11 and 1.0.9 deployment instructions below are historical snapshots, not a verified current deployment procedure. Do not use their old version numbers, manifest examples, or release commands for a new publication. Before another release, verify the live update manifest, downloaded APK hash, signing certificate, website deployment, and current release notes; record the evidence here.
+
 Last verified: **November 15, 2026**.
 
 **1.0.11 is deployed:** follow [`docs/PUBLIC_RELEASE_1_0_11.md`](docs/PUBLIC_RELEASE_1_0_11.md) for the current publication evidence. Android/TV downloads, update manifest and site are live; native iOS device artifacts are available but unsigned and require Apple signing before installation. The 1.0.9 package details below are historical evidence.
