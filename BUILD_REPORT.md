@@ -196,4 +196,6 @@ See `README.md` for the module layout and build commands, `DEPLOYMENT.md` for sh
 
 ---
 
-**Current result: 1.0.9 signed release and debug builds successful; release artifacts and mandatory manifest prepared for publication.**
+**Maintenance baseline:** production remains Vista Watch 1.0.12 / versionCode 19. This branch is maintenance-only. CI builds debug APKs for validation; they are not signed production releases. The production update manifest, signed APK, download URL, SHA-256, size, signing identity, release tags and Cloudflare deployment are outside this maintenance scope.
+
+**Current verification:** Android unit tests, lint and debug assembly passed on commit `9e087fd`. The backend lockfile was repaired by restoring the missing `sharp` → `semver` package record, and backend CI now uses `npm ci` instead of a non-reproducible `npm install`. The exact-head clean-install verification is pending.
