@@ -1,5 +1,7 @@
 # Vista Watch
 
+**Documentation:** [Documentation index](docs/DOCS_INDEX.md)
+
 A native Android streaming companion app for **phones, tablets and Android TV / Google TV**.
 Browse and search movies and series, read cast and "where to watch" info, build a watchlist,
 and stream titles through multiple embed sources. Ships with in-app updates delivered from its
